@@ -1,8 +1,15 @@
 @import "tailwindcss";
-/* Pretendard Variable, dynamic subset — bundled and served from our own origin
-   (no third-party CSS on the critical path); each unicode-range file is only
-   fetched when the page uses it. */
+/* Fallback for characters added after the last run of scripts/subset-ui-font.py. */
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+/* Same source glyphs as the dynamic subsets, grouped for the current copy. */
+@font-face {
+  font-family: "Efface Text";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/efface-text.woff2") format("woff2");
+}
 
 /* ─────────────────────────────────────────────────────────────
    efface — v2 design tokens (dark)
@@ -25,7 +32,8 @@
   --color-accent: #3b62e5;
   --color-accent-bright: #6183ff;
 
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+  --font-sans: var(--font-primary, "Pretendard Variable"), "Efface Text",
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;

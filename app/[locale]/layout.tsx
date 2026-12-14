@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/seo";
 import { BuildHost } from "@/components/BuildMode";
+
+// Preload only the original subset used by the hero, including its Latin text.
+const primaryFont = localFont({
+  src: "../../node_modules/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2",
+  weight: "45 920",
+  display: "swap",
+  variable: "--font-primary",
+  adjustFontFallback: false,
+});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -36,7 +46,7 @@ export default async function LocaleLayout({
 
   return (
     // The head script below sets `--svh` on <html> before React hydrates.
-    <html lang={locale} className="dark" suppressHydrationWarning>
+    <html lang={locale} className={`dark ${primaryFont.variable}`} suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#0a0a0b" />
         {/* A viewport height that holds still: phone browsers (in-app ones
