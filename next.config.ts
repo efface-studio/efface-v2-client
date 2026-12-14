@@ -8,12 +8,24 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
+      // The old shop used Korean at / and English at /en. Preserve the
+      // original locale before next-intl handles the studio's English prefix.
+      ...["/apply", "/terms", "/privacy"].flatMap((path) =>
+        ["", "/en"].map((prefix) => ({
+          source: prefix + path,
+          destination: "https://shop.efface.dev" + prefix + path,
+          permanent: true,
+        }))
+      ),
       {
         source: "/:path*",
         has: [{ type: "host", value: "www\\.efface\\.dev" }],
         destination: "https://efface.dev/:path*",
         permanent: true,
       },
+      // The studio has no locale negotiation. The unprefixed URL is always EN.
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path+", destination: "/:path*", permanent: true },
     ];
   },
   async headers() {

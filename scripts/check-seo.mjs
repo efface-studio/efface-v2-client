@@ -60,6 +60,25 @@ async function audit(base) {
     return response;
   }
 
+  async function checkRedirect(path, destination) {
+    const response = await read(path, 308);
+    const location = response.headers.get("location");
+    assert.ok(location, path + " missing redirect");
+    assert.equal(new URL(location, base).href, new URL(destination, base).href, path);
+    await response.body?.cancel();
+  }
+
+  // Check the first response only. CI never follows external links to the shop.
+  for (const path of ["/terms", "/privacy", "/apply"]) {
+    for (const prefix of ["", "/en"]) {
+      const route = prefix + path;
+      await checkRedirect(route, "https://shop.efface.dev" + route);
+    }
+  }
+  for (const path of [...paths, "/policies"]) {
+    await checkRedirect("/en" + path, path || "/");
+  }
+
   const robots = await (await read("/robots.txt")).text();
   assert.ok(robots.includes("Sitemap: " + absolute("/sitemap.xml")));
   assert.doesNotMatch(robots, /User-agent:\s*\*\s+Disallow:\s*\/\s*$/im);
