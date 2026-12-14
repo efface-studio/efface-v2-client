@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import "./globals.css";
+
+// Next also discovers app/favicon.ico and the original scalable app/icon.svg.
+export const metadata: Metadata = {
+  icons: {
+    icon: { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+  },
+};
 
 // Pass-through root layout. The [locale] layout owns the <html>/<body> shell so
 // it can set `lang` per locale. Next.js just requires this file to exist.
