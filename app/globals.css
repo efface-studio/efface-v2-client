@@ -542,10 +542,45 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce), (scripting: none) {
+  /* Motion writes the hidden initial state inline during server rendering. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .policy-anim {
     opacity: 1;
     transform: none;
     filter: none;
+  }
+}
+
+/* Without the scroll handlers, keep the same content readable in document flow. */
+@media (scripting: none) {
+  /* The normal header scroll listener is unavailable. */
+  header.fixed { position: absolute; }
+  #efface, #capabilities,
+  #efface > div, #capabilities > div {
+    height: auto !important;
+    position: relative !important;
+  }
+
+  #efface, #capabilities { padding-block: 6rem; }
+  #efface > div > [aria-hidden], [data-runway] { display: none; }
+  #efface p:last-child span { color: inherit !important; }
+  [data-tour="featured"] .sticky { position: static; }
+  .featured-grid ul { overflow-x: auto; }
+  .footer-wipe { mask-image: none !important; }
+
+  .featured-grid li, #capabilities [data-l], #capabilities p,
+  .cap-card, .cap-chip, .cap-card [data-row], .footer-meta, .footer-bar {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  @media (max-width: 767px) {
+    .featured-grid, .cap-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    .cap-card { padding: 2rem 0 !important; }
   }
 }
 

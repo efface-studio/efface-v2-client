@@ -193,7 +193,7 @@ export default function CapabilitiesDesktop({
               }}
             />
 
-            <div ref={gridRef} style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
+            <div ref={gridRef} className="cap-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
               {groups.slice(0, COLUMN_COUNT).map((group, c) => (
                 <CapabilityCard
                   key={group.no}

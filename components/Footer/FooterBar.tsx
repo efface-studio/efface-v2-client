@@ -15,6 +15,7 @@ export default function FooterBar({
   return (
     <div
       ref={hostRef}
+      className="footer-bar"
       style={{
         display: "flex",
         justifyContent: "flex-end",
