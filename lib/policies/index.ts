@@ -1,6 +1,6 @@
 /**
- * Policy page content. Kept out of `messages/*.json` on purpose — it's long-form
- * prose, not UI copy, and the JSON files are already sizeable.
+ * Policy documents are rendered on the server so their long-form prose
+ * stays out of the client translation payload.
  *
  * These are drafts; the page says so explicitly. Legal review is still needed.
  */

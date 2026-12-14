@@ -6,8 +6,9 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
 
-  return {
-    locale,
-    messages: (await import(`../messages/${locale}.json`)).default,
-  };
+  // Long-form policy text is rendered on the server, outside the client provider.
+  const { RefundPolicy: _refundPolicy, ...messages } = (
+    await import(`../messages/${locale}.json`)
+  ).default;
+  return { locale, messages };
 });

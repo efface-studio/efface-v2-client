@@ -78,7 +78,7 @@ export default async function PoliciesPage({
               </h2>
               <div className="policy-date">{s.date}</div>
 
-              <div className="flex flex-col gap-[18px] text-[15px] leading-[1.85] text-fg-dim">
+              <div className="flex flex-col gap-[18px] break-keep text-[15px] leading-[1.85] text-fg-dim [overflow-wrap:anywhere]">
                 {s.blocks.map((b, i) =>
                   b.kind === "p" ? (
                     <p key={i} className="m-0">
@@ -89,6 +89,14 @@ export default async function PoliciesPage({
                       <strong className="font-semibold text-[#D8D8DE]">{b.heading}</strong>
                       <br />
                       {b.text}
+                      {b.email && (
+                        <a
+                          href={`mailto:${b.email}`}
+                          className="mt-1 block w-fit text-fg underline underline-offset-4 hover:text-accent-bright focus-visible:text-accent-bright"
+                        >
+                          {b.email}
+                        </a>
+                      )}
                     </div>
                   ) : (
                     <ul key={i} className="policy-pairs">

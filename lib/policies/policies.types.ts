@@ -5,7 +5,7 @@
 
 export type Block =
   | { kind: "p"; text: string }
-  | { kind: "h"; heading: string; text: string }
+  | { kind: "h"; heading: string; text: string; email?: string }
   | { kind: "pairs"; pairs: [string, string][] };
 
 export type PolicySection = {

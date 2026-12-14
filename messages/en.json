@@ -670,6 +670,47 @@
       "binary": "The file is not displayed in the text editor because it is binary."
     }
   },
+  "RefundPolicy": {
+    "kicker": "REFUNDS",
+    "title": "Refund Policy",
+    "date": "Last updated 14 Dec 2026",
+    "intro": "This policy covers paid services on efface websites and apps, as well as custom projects under separate contracts. Your statutory rights as a consumer apply regardless of this policy or any individual contract.",
+    "items": [
+      {
+        "heading": "How to request a refund",
+        "text": "Email us at the address below. To help us find your payment, include the service or project name, payment date, amount and order number if available. Please leave out card numbers and passwords.",
+        "email": "support@efface.dev"
+      },
+      {
+        "heading": "Cancelling a paid web or app service",
+        "text": "If you buy a service online as a consumer, you generally have 7 days to cancel from the day you receive the contract terms in writing, including electronically. If the service starts later, the 7 days run from that later date. You receive a full refund if you withdraw before the service starts."
+      },
+      {
+        "heading": "After delivery begins",
+        "text": "Once we start providing a service or digital content, your right to cancel for a change of mind may be limited. This applies only if we meet the legal requirements, including advance notice of the restriction and measures such as a trial for digital content. If delivery is in separate parts, you can still cancel any part that has yet to start."
+      },
+      {
+        "heading": "If the service differs from the description or contract",
+        "text": "If what you receive differs from the description, advertising or contract, you may withdraw as a consumer within 3 months of delivery and within 30 days of when you discovered or could have discovered the difference. Both deadlines apply."
+      },
+      {
+        "heading": "Billing errors and unavailable services",
+        "text": "We refund the excess amount for confirmed duplicate charges or overpayments. If we cannot provide a prepaid service, we will explain why without delay and issue or initiate a refund within 3 business days of payment."
+      },
+      {
+        "heading": "Ending a custom project",
+        "text": "To request termination, contact us in writing, including by email. We review the work completed and costs incurred up to termination under your contract. We agree on the amount due with you and refund any payment above that amount."
+      },
+      {
+        "heading": "Limits on withdrawal for custom work",
+        "text": "We can restrict your right as a consumer to withdraw because a project is custom-made only if withdrawal would likely cause efface serious, irreparable harm. We must also give you separate notice and obtain your written or electronic consent in advance."
+      },
+      {
+        "heading": "Refund timing and payment methods",
+        "text": "If you withdraw from a service or digital content purchase under Korea’s E-Commerce Act, we refund you within 3 business days of withdrawal. For card payments, we request cancellation promptly. Your card issuer determines when the credit appears on your statement. If you paid through an app store, please also check its refund process."
+      }
+    ]
+  },
   "Footer": {
     "tagline": "<strike>Erase</strike> the <accent>complexity.</accent> Keep the effect.",
     "business": {
