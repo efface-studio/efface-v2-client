@@ -1,6 +1,6 @@
-// Pretendard 1.3.9 advertises Han characters (including 所 in 畫所) that none
-// of its WOFF2 subsets contain. Skip those ranges so the existing system
-// fallback is used directly, without fetching an unrelated Korean subset.
+// Pretendard 1.3.9 advertises Han characters (所 in 畫所) and parenthesized
+// Hangul (㈔ in the profile) absent from its WOFF2 files. Skip their ranges
+// to use the same system fallback without an extra download. Keep ㈜ (321C).
 const pretendardCoverage = {
   postcssPlugin: "pretendard-coverage",
   OnceExit(root) {
@@ -12,7 +12,9 @@ const pretendardCoverage = {
       const ranges = decl.value.split(",").filter((part) => {
         const match = part.trim().match(/^U\+([\da-f]+)(?:-([\da-f]+))?$/i);
         if (!match) return true;
-        return parseInt(match[1], 16) < 0x4e00 || parseInt(match[2] ?? match[1], 16) > 0x9fff;
+        const start = parseInt(match[1], 16);
+        const end = parseInt(match[2] ?? match[1], 16);
+        return !(start >= 0x3200 && end <= 0x321b) && !(start >= 0x4e00 && end <= 0x9fff);
       });
       decl.value = ranges.join(",");
     });

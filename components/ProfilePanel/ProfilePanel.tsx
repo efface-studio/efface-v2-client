@@ -20,7 +20,16 @@ function CareerLogo({ career }: { career: ProfileCareer }) {
       {career.key === "efface" ? (
         <LogoMark className="h-9 w-9 text-fg" />
       ) : logo ? (
-        <img src={logo.src} alt="" loading="lazy" className={cn("max-h-8 max-w-16 object-contain", logo.className)} />
+        <img
+          src={logo.src}
+          alt=""
+          width={logo.width}
+          height={logo.height}
+          loading="lazy"
+          // Fit to the existing 2rem height limit even before the file arrives.
+          style={{ width: `calc(2rem * ${logo.width} / ${logo.height})` }}
+          className={cn("max-h-8 max-w-16 object-contain", logo.className)}
+        />
       ) : (
         <span className="text-base font-semibold text-fg-dim">{career.company.replace(/^[㈜㈔]\s*/, "").charAt(0)}</span>
       )}
