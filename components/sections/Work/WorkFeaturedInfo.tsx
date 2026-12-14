@@ -46,9 +46,9 @@ export default function WorkFeaturedInfo({ project, links, more }: WorkFeaturedI
             href={href}
             type={href ? undefined : "button"}
             data-project={project.key}
-            aria-label={`${project.name} ${t("more")}`}
             className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-center text-sm font-medium text-fg transition-colors hover:text-accent-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
+            <span className="sr-only">{project.name} </span>
             {t("more")}
             <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3" fill="none">
               <path d="M4.5 2.5 8 6 4.5 9.5" stroke="currentColor" strokeWidth="1.4" />
