@@ -46,13 +46,17 @@ const nextConfig: NextConfig = {
         source,
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       })),
-      {
-        // Long-cache the hero video and static media (immutable filenames).
-        source: "/:file(.*\\.(?:mp4|webm|jpg|png|svg|woff2))",
+      // Preserve the existing long cache for lossless logo variants only.
+      ...[
+        "/:file(.*\\.(?:mp4|webm|jpg|png|svg|woff2))",
+        "/stack/:file.webp",
+        "/work/rooti/clients/:file.webp",
+      ].map((source) => ({
+        source,
         headers: [
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
-      },
+      })),
       {
         // Browser icon paths are stable across releases and must revalidate.
         source: "/:icon(apple-touch-icon\\.png|icon-192\\.png|icon\\.svg)",

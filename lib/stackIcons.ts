@@ -78,7 +78,7 @@ const ICONS: Partial<Record<string, MarkId>> = {
   SQLite: "siSqlite",
 };
 
-/** Marks simple-icons doesn't carry, as 96px PNGs in `public/stack/` taken
+/** Marks simple-icons doesn't carry, as 96px lossless WebP images in `public/stack/` taken
  *  from each project's own site, devicon or svgl. Near-black marks (Tiptap,
  *  Reanimated) were lightened the same way `isDark` does for the paths. */
 const IMAGES: Record<string, string> = {
@@ -92,17 +92,17 @@ const IMAGES: Record<string, string> = {
   "Swift Concurrency": "/stack/swift.svg",
   SwiftUI: "/stack/swift.svg",
   TypeScript: "/stack/typescript.svg",
-  ExcelJS: "/stack/exceljs.png",
-  "fast-check": "/stack/fast-check.png",
-  motion: "/stack/motion.png",
-  "next-intl": "/stack/next-intl.png",
-  Orval: "/stack/orval.png",
-  "React Navigation": "/stack/react-navigation.png",
-  Reanimated: "/stack/reanimated.png",
-  Tiptap: "/stack/tiptap.png",
-  "Toss Securities Open API": "/stack/toss.png",
-  Tuist: "/stack/tuist.png",
-  Zustand: "/stack/zustand.png",
+  ExcelJS: "/stack/exceljs.webp",
+  "fast-check": "/stack/fast-check.webp",
+  motion: "/stack/motion.webp",
+  "next-intl": "/stack/next-intl.webp",
+  Orval: "/stack/orval.webp",
+  "React Navigation": "/stack/react-navigation.webp",
+  Reanimated: "/stack/reanimated.webp",
+  Tiptap: "/stack/tiptap.webp",
+  "Toss Securities Open API": "/stack/toss.webp",
+  Tuist: "/stack/tuist.webp",
+  Zustand: "/stack/zustand.webp",
 };
 
 /** Libraries and concepts with no logo of their own get a plain glyph for what
