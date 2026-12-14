@@ -27,8 +27,12 @@ export default async function LocaleLayout({
     notFound();
   }
   setRequestLocale(locale);
-  // Search metadata is only used on the server.
-  const { Meta: _meta, ...clientMessages } = await getMessages();
+  // Server sections already pass rendered content or project props. Only
+  // the small Work.featured labels are read from the client provider.
+  const {
+    Meta: _meta, About: _about, Testimonials: _testimonials, Approach: _approach,
+    Work: { featured }, ...messages
+  } = await getMessages();
 
   return (
     // The head script below sets `--svh` on <html> before React hydrates.
@@ -46,7 +50,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="min-h-screen bg-bg text-fg antialiased">
-        <NextIntlClientProvider messages={clientMessages}>
+        <NextIntlClientProvider messages={{ ...messages, Work: { featured } }}>
           {children}
           <BuildHost />
         </NextIntlClientProvider>

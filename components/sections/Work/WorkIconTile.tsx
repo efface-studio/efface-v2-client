@@ -31,6 +31,7 @@ export default function WorkIconTile({ name, icon, zoom }: WorkIconTileProps) {
       <img
         src={icon.src}
         alt=""
+        loading="lazy"
         draggable={false}
         data-zoom={zoom || undefined}
         data-zoom-tile

@@ -38,6 +38,7 @@ export default function WorkFeaturedLinks({ links, webIcon }: WorkFeaturedLinksP
                   <img
                     src={webIcon.src}
                     alt=""
+                    loading="lazy"
                     className={cn("h-full w-full object-contain", webIcon.inset && "p-[18%]")}
                   />
                 </span>
@@ -47,7 +48,7 @@ export default function WorkFeaturedLinks({ links, webIcon }: WorkFeaturedLinksP
                 <path d={GITHUB_PATH} />
               </svg>
             ) : (
-              <img src={BRAND_LOGOS[key]} alt="" aria-hidden className="h-4 w-4 shrink-0 object-contain" />
+              <img src={BRAND_LOGOS[key]} alt="" aria-hidden loading="lazy" className="h-4 w-4 shrink-0 object-contain" />
             )}
             {t(key)}
             <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 opacity-60" fill="none">

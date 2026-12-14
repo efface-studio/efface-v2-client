@@ -42,7 +42,7 @@ export default function Nav() {
         )}
       >
         <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-6 md:h-20 md:px-10">
-          <Link href="/" className="group flex items-center gap-2.5" aria-label="efface home">
+          <Link href="/" prefetch={false} className="group flex items-center gap-2.5" aria-label="efface home">
             <LogoMark className="h-6 w-6 text-fg transition-transform duration-500 group-hover:rotate-[-8deg]" />
             <span className="text-lg font-semibold lowercase tracking-tight text-fg">
               efface

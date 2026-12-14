@@ -20,7 +20,7 @@ function CareerLogo({ career }: { career: ProfileCareer }) {
       {career.key === "efface" ? (
         <LogoMark className="h-9 w-9 text-fg" />
       ) : logo ? (
-        <img src={logo.src} alt="" className={cn("max-h-8 max-w-16 object-contain", logo.className)} />
+        <img src={logo.src} alt="" loading="lazy" className={cn("max-h-8 max-w-16 object-contain", logo.className)} />
       ) : (
         <span className="text-base font-semibold text-fg-dim">{career.company.replace(/^[㈜㈔]\s*/, "").charAt(0)}</span>
       )}
@@ -116,6 +116,7 @@ export default function ProfilePanel({ standalone = false }: { standalone?: bool
         <div className="flex min-w-0 items-end gap-5 self-start sm:col-start-1 sm:row-start-1">
           <img
             src="/about/founder-photo.webp"
+            loading={standalone ? "eager" : "lazy"}
             alt={t("photoAlt")}
             width={400}
             height={514}

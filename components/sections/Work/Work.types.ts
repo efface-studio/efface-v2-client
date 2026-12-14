@@ -77,7 +77,6 @@ export interface WorkPage {
 export interface WorkPageFrameProps {
   page: WorkPage;
   alt: string;
-  eager?: boolean;
   /** Show the whole page instead of cropping it to the 16:10 viewport. */
   full?: boolean;
   frameRef?: RefObject<HTMLDivElement | null>;
@@ -144,7 +143,6 @@ export interface WorkLaneRefs {
 export interface WorkFeaturedLaneProps {
   item: WorkFeaturedItem;
   refs: WorkLaneRefs;
-  eager: boolean;
   /** Shots in view at once — sets each shot's width. */
   visible: number;
 }

@@ -40,6 +40,9 @@ export default function ClutterField({
           <img
             src={c.src}
             alt=""
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
             style={{
               width: compact ? Math.round(c.w * CLUTTER_COMPACT_SCALE) : c.w,
               display: "block",
