@@ -5,7 +5,6 @@ import FooterBusiness from "./FooterBusiness";
 import FooterBar from "./FooterBar";
 import FooterMeta from "./FooterMeta";
 import Wordmark from "./Wordmark";
-import { parseTagline } from "./parseTagline";
 import { useFooterMotion } from "./useFooterMotion";
 import type { FooterBottomLink, FooterGroup, FooterPolicy } from "./Footer.types";
 
@@ -14,7 +13,6 @@ export default function Footer() {
   const groups = t.raw("groups") as FooterGroup[];
   const policies = t.raw("policies") as FooterPolicy[];
   const bottomLinks = t.raw("bottomLinks") as FooterBottomLink[];
-  const tagline = parseTagline(t.raw("tagline") as string);
 
   const { rootRef, wipeRef, headRef, metaRef, strikeRef, barRef, canvasRef, cwrapRef } =
     useFooterMotion();
@@ -44,7 +42,7 @@ export default function Footer() {
         }}
       >
         <div ref={headRef} className="footer-head">
-          <FooterBusiness />
+          <FooterBusiness strikeRef={strikeRef} />
           <FooterMeta
             hostRef={metaRef}
             groups={groups}
@@ -55,12 +53,7 @@ export default function Footer() {
 
         <Wordmark wrapRef={cwrapRef} canvasRef={canvasRef} />
 
-        <FooterBar
-          hostRef={barRef}
-          tagline={tagline}
-          strikeRef={strikeRef}
-          links={bottomLinks}
-        />
+        <FooterBar hostRef={barRef} links={bottomLinks} />
       </div>
     </footer>
   );

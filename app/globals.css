@@ -282,7 +282,7 @@ body {
   align-items: center;
   gap: 8px;
   width: fit-content;
-  margin-bottom: 18px;
+  margin-bottom: 8px;
   color: #0a0a0a;
   font-size: 14px;
   font-weight: 600;
@@ -365,6 +365,7 @@ body {
   color: #a9a9b2;
 }
 .footer-tagline {
+  margin-bottom: 18px;
   font-size: clamp(16px, 1.4vw, 20px);
   font-weight: 600;
   letter-spacing: -0.015em;

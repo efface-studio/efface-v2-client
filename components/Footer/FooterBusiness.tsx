@@ -1,8 +1,11 @@
+import type { RefObject } from "react";
 import { useTranslations } from "next-intl";
+import { parseTagline } from "./parseTagline";
 
-export default function FooterBusiness() {
+export default function FooterBusiness({ strikeRef }: { strikeRef: RefObject<HTMLSpanElement | null> }) {
   const t = useTranslations("Footer.business");
   const footer = useTranslations("Footer");
+  const tagline = parseTagline(footer("tagline"));
 
   return (
     <div className="footer-business">
@@ -13,6 +16,32 @@ export default function FooterBusiness() {
         </svg>
         {t("brand")}
       </h2>
+      <p lang="en" className="footer-tagline">
+        {tagline.before}
+        {tagline.struck && (
+          <span
+            style={{ position: "relative", display: "inline-block", color: "#6E6E78" }}
+          >
+            {tagline.struck}
+            <span
+              ref={strikeRef}
+              aria-hidden
+              style={{
+                position: "absolute",
+                left: "-3%",
+                right: "-3%",
+                top: "53%",
+                height: "0.07em",
+                borderRadius: 2,
+                background: "#3B82F6",
+                transform: "scaleX(0)",
+                transformOrigin: "left",
+              }}
+            />
+          </span>
+        )}
+        {tagline.after}
+      </p>
 
       <dl className="footer-business__details">
         <div>
