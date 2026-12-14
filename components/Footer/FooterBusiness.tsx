@@ -28,6 +28,10 @@ export default function FooterBusiness() {
           <dd>{t("address")}</dd>
         </div>
         <div className="footer-business__line">
+          <dt>{t("registrationLabel")}</dt>
+          <dd>{t("registrationNumber")}</dd>
+        </div>
+        <div className="footer-business__line">
           <dt>{t("emailLabel")}</dt>
           <dd><a href={`mailto:${t("email")}`}>{t("email")}</a></dd>
         </div>
