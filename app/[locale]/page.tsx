@@ -1,4 +1,8 @@
 import { setRequestLocale } from "next-intl/server";
+import Nav from "@/components/Nav";
+import HomeMotion from "@/components/HomeMotion";
+import StructuredData from "@/components/StructuredData";
+import { pageMetadata } from "@/lib/seo";
 import Hero from "@/components/sections/Hero";
 import EffaceIntro from "@/components/sections/EffaceIntro";
 import Work from "@/components/sections/Work";
@@ -11,6 +15,10 @@ import Footer from "@/components/Footer";
 import ProfilePanel from "@/components/ProfilePanel";
 import { BuildStage } from "@/components/BuildMode";
 
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  return pageMetadata((await params).locale, "home");
+}
+
 export default async function Home({
   params,
 }: {
@@ -20,7 +28,9 @@ export default async function Home({
   setRequestLocale(locale);
 
   return (
-    <>
+    <HomeMotion>
+      <StructuredData page="home" />
+      <Nav />
       <span id="top" aria-hidden />
       <main>
         <Hero />
@@ -35,6 +45,6 @@ export default async function Home({
       <Footer />
       <ProfilePanel />
       <BuildStage />
-    </>
+    </HomeMotion>
   );
 }

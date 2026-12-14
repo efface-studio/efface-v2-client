@@ -39,5 +39,17 @@ jobs:
       - name: Build
         run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
 
+      # The site's code viewer lists public/ during the build. Add the host
+      # verification file afterwards, only to the production static output.
+      - name: Include IndexNow host verification
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        shell: bash
+        run: |
+          if [[ -n "$INDEXNOW_KEY" ]]; then
+            [[ "$INDEXNOW_KEY" =~ ^[a-zA-Z0-9-]{8,128}$ ]] || exit 1
+            printf '%s' "$INDEXNOW_KEY" > ".vercel/output/static/$INDEXNOW_KEY.txt"
+          fi
+
       - name: Deploy
         run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}

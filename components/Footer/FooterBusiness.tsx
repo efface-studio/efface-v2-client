@@ -1,7 +1,9 @@
 import type { RefObject } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { getPathname } from "@/i18n/navigation";
 
 export default function FooterBusiness({ strikeRef }: { strikeRef: RefObject<HTMLSpanElement | null> }) {
+  const locale = useLocale();
   const t = useTranslations("Footer.business");
   const footer = useTranslations("Footer");
 
@@ -50,7 +52,7 @@ export default function FooterBusiness({ strikeRef }: { strikeRef: RefObject<HTM
         <div className="footer-business__representative">
           <dt>{t("representativeLabel")}</dt>
           <dd>
-            <a data-profile href={t("representativeUrl")}>{t("representative")}</a>
+            <a data-profile href={getPathname({ locale, href: "/jiwan-seo" })}>{t("representative")}</a>
           </dd>
         </div>
         <div className="footer-business__line">

@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { useScroll, useTransform } from "motion/react";
+import * as motion from "motion/react-m";
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import Tour from "@/components/Tour";
 import {
   COPY_FADE_END,
@@ -21,7 +23,7 @@ const HeroScene = dynamic(() => import("@/components/sections/HeroScene"), { ssr
 export default function Hero() {
   const t = useTranslations("Hero");
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   // three.js is the heaviest thing on the page. Don't even fetch it until the
   // page has loaded and the main thread is idle, so the copy, fonts and
   // hydration get the network and CPU first; the backdrop colour stands in.
@@ -76,7 +78,7 @@ export default function Hero() {
           no visible swap when the canvas paints (a poster image would flash a
           different frame first). Reduced motion gets a single frozen frame. */}
       <div className={cn("pointer-events-none absolute inset-0", SCENE_BACKDROP)}>
-        {sceneReady && <HeroScene className="block h-full w-full" still={!!reduce} />}
+        {sceneReady && <HeroScene className="block h-full w-full" still={reduce} />}
       </div>
 
       {/* Left scrim for legibility — eased off so the backdrop's studio light

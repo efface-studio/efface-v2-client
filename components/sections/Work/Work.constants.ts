@@ -22,6 +22,7 @@ export const WORK_LINKS: Record<string, WorkLinks> = {
   luckgluck: {
     github: "https://github.com/efface-studio/Luckgluck-Client",
     githubServer: "https://github.com/efface-studio/Luckgluck-Server",
+    privateRepos: true,
     web: "https://luckgluck.efface.dev",
   },
   "efface-v1": {
@@ -132,6 +133,13 @@ export const WORK_STACKS: Record<string, WorkStackGroup[]> = {
  *  `shot-N-360.webp` beside it for small screens. */
 export const shotSrcSet = (src: string) => `${src.replace(/\.webp$/, "-360.webp")} 360w, ${src} 720w`;
 
+/** Reserve the intrinsic size before the lazy image is decoded. The 360w
+ *  exports round the height down to an even pixel at half size. */
+export function shotSize(key: string, width: 360 | 720) {
+  const height = key === "hinest" || key === "goms" ? 1561 : 1565;
+  return { width, height: width === 360 ? Math.floor(height / 2) : height };
+}
+
 /** Roles shown after the year in a project's detail header. efface does every
  *  part itself, so that's the default; team projects list their own. */
 export const WORK_ROLES_ALL = ["Product Manager", "FrontEnd", "BackEnd", "DevOps", "Design"];
@@ -176,7 +184,7 @@ export const WORK_FEATURED: WorkFeature[] = [
     links: {
       appStore:
         "https://apps.apple.com/kr/app/hinest-%ED%9A%8C%EC%82%AC%EC%9D%98-%EB%AA%A8%EB%93%A0-%EC%9D%BC%EC%9D%B4-%EC%82%AC%EB%8A%94-%EA%B3%B3/id6775715605",
-      github: "https://github.com/efface-studio/HiNest-Client",
+      github: "https://github.com/efface-studio/HiNest",
       web: "https://nest.hi-vits.com/",
     },
   },
@@ -217,6 +225,7 @@ export const WORK_FEATURED: WorkFeature[] = [
     shots: [],
     links: {
       github: "https://github.com/efface-studio/2Pick",
+      privateRepos: true,
     },
     page: { src: "/work/2pick/home.webp", width: 1280, height: 2899 },
   },
@@ -228,17 +237,17 @@ export const WORK_FEATURED: WorkFeature[] = [
  *  removed, and black type is lifted to light grey so it reads on the dark page. */
 export const WORK_CLIENTS: Record<string, WorkClient[]> = {
   rooti: [
-    { src: "/work/rooti/clients/sga.png", name: "SGA솔루션" },
-    { src: "/work/rooti/clients/yonsei.png", name: "연세올바른재활의학과의원" },
-    { src: "/work/rooti/clients/kcc.png", name: "KCC" },
-    { src: "/work/rooti/clients/bitplanet.png", name: "비트플래닛" },
-    { src: "/work/rooti/clients/kisca.png", name: "KISCA" },
-    { src: "/work/rooti/clients/kuh.png", name: "건국대학교병원" },
-    { src: "/work/rooti/clients/moez.png", name: "moez" },
-    { src: "/work/rooti/clients/useplace.png", name: "유즈플레이스" },
-    { src: "/work/rooti/clients/kpr.png", name: "KPR" },
-    { src: "/work/rooti/clients/ckd.png", name: "종근당" },
-    { src: "/work/rooti/clients/daiso.png", name: "다이소" },
+    { src: "/work/rooti/clients/sga.webp", width: 390, height: 56, name: "SGA솔루션" },
+    { src: "/work/rooti/clients/yonsei.webp", width: 873, height: 112, name: "연세올바른재활의학과의원" },
+    { src: "/work/rooti/clients/kcc.webp", width: 200, height: 112, name: "KCC" },
+    { src: "/work/rooti/clients/bitplanet.webp", width: 510, height: 60, name: "비트플래닛" },
+    { src: "/work/rooti/clients/kisca.webp", width: 219, height: 112, name: "KISCA" },
+    { src: "/work/rooti/clients/kuh.webp", width: 482, height: 112, name: "건국대학교병원" },
+    { src: "/work/rooti/clients/moez.webp", width: 386, height: 112, name: "moez" },
+    { src: "/work/rooti/clients/useplace.webp", width: 600, height: 89, name: "유즈플레이스" },
+    { src: "/work/rooti/clients/kpr.webp", width: 276, height: 112, name: "KPR" },
+    { src: "/work/rooti/clients/ckd.webp", width: 457, height: 112, name: "종근당" },
+    { src: "/work/rooti/clients/daiso.webp", width: 482, height: 112, name: "다이소" },
   ],
 };
 

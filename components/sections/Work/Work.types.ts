@@ -61,6 +61,8 @@ export interface WorkFeature {
 export interface WorkClient {
   src: string;
   name: string;
+  width: number;
+  height: number;
 }
 
 export interface WorkClientsProps {
@@ -77,7 +79,6 @@ export interface WorkPage {
 export interface WorkPageFrameProps {
   page: WorkPage;
   alt: string;
-  eager?: boolean;
   /** Show the whole page instead of cropping it to the 16:10 viewport. */
   full?: boolean;
   frameRef?: RefObject<HTMLDivElement | null>;
@@ -91,6 +92,8 @@ export interface WorkLinks {
   github?: string;
   /** A second repo when client and server are split. */
   githubServer?: string;
+  /** Keep member links available without asking crawlers to visit them. */
+  privateRepos?: boolean;
   web?: string;
 }
 
@@ -106,9 +109,9 @@ export interface WorkFeaturedInfoProps {
   more?: boolean;
 }
 
-export interface WorkDetailProps {
-  projects: WorkProject[];
-}
+export type WorkDetailProps =
+  | { projects: WorkProject[]; standalone?: never }
+  | { standalone: WorkProject; projects?: never };
 
 /** A featured project paired with its copy. */
 export interface WorkFeaturedItem {
@@ -144,7 +147,6 @@ export interface WorkLaneRefs {
 export interface WorkFeaturedLaneProps {
   item: WorkFeaturedItem;
   refs: WorkLaneRefs;
-  eager: boolean;
   /** Shots in view at once — sets each shot's width. */
   visible: number;
 }

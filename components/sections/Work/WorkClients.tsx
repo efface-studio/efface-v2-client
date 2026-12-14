@@ -16,6 +16,8 @@ export default function WorkClients({ clients }: WorkClientsProps) {
           <img
             src={c.src}
             alt={hidden ? "" : c.name}
+            width={c.width}
+            height={c.height}
             loading="lazy"
             className="h-7 w-auto max-w-[160px] object-contain"
           />

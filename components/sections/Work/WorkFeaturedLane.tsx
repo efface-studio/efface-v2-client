@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
 import WorkFeaturedInfo from "./WorkFeaturedInfo";
 import WorkPageFrame from "./WorkPageFrame";
-import { FEATURED_SLIDE, shotSrcSet } from "./Work.constants";
+import { FEATURED_SLIDE, shotSize, shotSrcSet } from "./Work.constants";
 import type { WorkFeaturedLaneProps } from "./Work.types";
 
 /** Shot width per count in view, net of the `gap-4` between them. */
@@ -14,7 +14,7 @@ const SHOT_WIDTH: Record<number, string> = {
 };
 
 /** One project inside a pinned row: details on top, its shots or page below. */
-export default function WorkFeaturedLane({ item, refs, eager, visible }: WorkFeaturedLaneProps) {
+export default function WorkFeaturedLane({ item, refs, visible }: WorkFeaturedLaneProps) {
   const t = useTranslations("Work.featured");
   const { feature, project } = item;
   const strip = feature.shots.length > visible;
@@ -32,7 +32,6 @@ export default function WorkFeaturedLane({ item, refs, eager, visible }: WorkFea
           <WorkPageFrame
             page={feature.page}
             alt={t("pageAlt", { name: project.name })}
-            eager={eager}
             frameRef={refs.frameRef}
             imageRef={refs.pageRef}
           />
@@ -61,9 +60,9 @@ export default function WorkFeaturedLane({ item, refs, eager, visible }: WorkFea
                       // A third of a lane: about a sixth of the viewport on desktop.
                       sizes="(max-width: 767px) 33vw, 17vw"
                       alt={t("shotAlt", { name: project.name, n: k + 1 })}
-                      width={720}
-                      height={1565}
-                      loading={eager ? "eager" : "lazy"}
+                      {...shotSize(feature.key, 360)}
+                      loading="lazy"
+                      decoding="async"
                       data-zoom
                       tabIndex={0}
                       className="w-full rounded-2xl ring-1 ring-white/10"

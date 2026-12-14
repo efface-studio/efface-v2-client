@@ -2,17 +2,17 @@
 
 import { Fragment, useTransition } from "react";
 import { useLocale } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { getPathname, usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import type { LanguageToggleProps } from "./LanguageToggle.types";
 
-const BUTTON_BASE =
+const LINK_BASE =
   "text-xs tracking-wide transition-colors duration-200 disabled:opacity-100";
 
 /**
- * KO / EN switch. Keeps the current path, swaps the locale via next-intl's
- * locale-aware router (writes the locale cookie + updates the URL prefix).
+ * Real links let crawlers and no-script visitors reach both languages.
+ * Keep the existing client-side replace behavior for ordinary clicks.
  */
 export default function LanguageToggle({ className }: LanguageToggleProps) {
   const locale = useLocale();
@@ -39,17 +39,23 @@ export default function LanguageToggle({ className }: LanguageToggleProps) {
               /
             </span>
           )}
-          <button
-            type="button"
-            onClick={() => switchTo(l)}
+          <a
+            href={getPathname({ locale: l, href: pathname })}
+            hrefLang={l}
+            lang={l}
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+              event.preventDefault();
+              switchTo(l);
+            }}
             className={cn(
-              BUTTON_BASE,
+              LINK_BASE,
               locale === l ? "text-fg" : "text-fg-faint hover:text-fg-dim"
             )}
             aria-current={locale === l}
           >
             {l.toUpperCase()}
-          </button>
+          </a>
         </Fragment>
       ))}
     </div>

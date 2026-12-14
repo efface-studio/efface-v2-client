@@ -58,7 +58,7 @@ export default function WorkFeaturedRow({ items, index, count, compact, showClie
             the media lines up even when one description runs a line longer. */}
         <div
           className={cn(
-            "grid grid-rows-[auto_auto] gap-y-8",
+            "featured-grid grid grid-rows-[auto_auto] gap-y-8",
             compact ? "mt-6 grid-cols-1 gap-y-6" : "mt-8 grid-cols-2 gap-x-12 lg:gap-x-16"
           )}
         >
@@ -67,7 +67,6 @@ export default function WorkFeaturedRow({ items, index, count, compact, showClie
               key={item.feature.key}
               item={item}
               refs={lanes[i]}
-              eager={index === 0}
               visible={visible}
             />
           ))}
@@ -79,6 +78,7 @@ export default function WorkFeaturedRow({ items, index, count, compact, showClie
       </section>
       <div
         ref={runwayRef}
+        data-runway=""
         aria-hidden
         style={{ height: `calc(var(--svh, 1svh) * ${Math.round(FEATURED_PACE_VH * (Math.max(...units) + FEATURED_HOLD))})` }}
       />

@@ -21,18 +21,18 @@ export const MONO = "'JetBrains Mono', ui-monospace, monospace";
 
 /** Where each clutter image sits, how big it is, and its float timing. */
 export const CLUTTER = [
-  { src: "/clutter/c01.webp", left: "6%", top: "8%", rot: -8, w: 96, dur: 5.4, delay: -0.2 },
-  { src: "/clutter/c02.webp", left: "74%", top: "6%", rot: 10, w: 104, dur: 6, delay: -1.4 },
-  { src: "/clutter/n01-notebook.webp", left: "30%", top: "12%", rot: 6, w: 96, dur: 5, delay: -2.2 },
-  { src: "/clutter/c04.webp", left: "88%", top: "24%", rot: -6, w: 64, dur: 5.8, delay: -0.8 },
-  { src: "/clutter/n02-hashtag.webp", left: "11%", top: "30%", rot: -5, w: 84, dur: 6.4, delay: -3 },
-  { src: "/clutter/c06.webp", left: "52%", top: "18%", rot: 4, w: 78, dur: 5.2, delay: -1.9 },
-  { src: "/clutter/n03-writing.webp", left: "5%", top: "60%", rot: 8, w: 100, dur: 5.6, delay: -0.5 },
-  { src: "/clutter/c08.webp", left: "90%", top: "52%", rot: -10, w: 70, dur: 5.1, delay: -2.6 },
-  { src: "/clutter/c09.webp", left: "82%", top: "72%", rot: 7, w: 88, dur: 6.2, delay: -1.1 },
-  { src: "/clutter/c10.webp", left: "15%", top: "78%", rot: -7, w: 78, dur: 5.7, delay: -3.4 },
-  { src: "/clutter/c11.webp", left: "42%", top: "84%", rot: 5, w: 92, dur: 5.3, delay: -0.9 },
-  { src: "/clutter/c12.webp", left: "66%", top: "88%", rot: -9, w: 74, dur: 6.6, delay: -2 },
+  { src: "/clutter/c01.webp", width: 240, height: 240, left: "6%", top: "8%", rot: -8, w: 96, dur: 5.4, delay: -0.2 },
+  { src: "/clutter/c02.webp", width: 240, height: 240, left: "74%", top: "6%", rot: 10, w: 104, dur: 6, delay: -1.4 },
+  { src: "/clutter/n01-notebook.webp", width: 240, height: 226, left: "30%", top: "12%", rot: 6, w: 96, dur: 5, delay: -2.2 },
+  { src: "/clutter/c04.webp", width: 240, height: 240, left: "88%", top: "24%", rot: -6, w: 64, dur: 5.8, delay: -0.8 },
+  { src: "/clutter/n02-hashtag.webp", width: 215, height: 240, left: "11%", top: "30%", rot: -5, w: 84, dur: 6.4, delay: -3 },
+  { src: "/clutter/c06.webp", width: 240, height: 240, left: "52%", top: "18%", rot: 4, w: 78, dur: 5.2, delay: -1.9 },
+  { src: "/clutter/n03-writing.webp", width: 223, height: 240, left: "5%", top: "60%", rot: 8, w: 100, dur: 5.6, delay: -0.5 },
+  { src: "/clutter/c08.webp", width: 240, height: 240, left: "90%", top: "52%", rot: -10, w: 70, dur: 5.1, delay: -2.6 },
+  { src: "/clutter/c09.webp", width: 240, height: 240, left: "82%", top: "72%", rot: 7, w: 88, dur: 6.2, delay: -1.1 },
+  { src: "/clutter/c10.webp", width: 240, height: 240, left: "15%", top: "78%", rot: -7, w: 78, dur: 5.7, delay: -3.4 },
+  { src: "/clutter/c11.webp", width: 240, height: 240, left: "42%", top: "84%", rot: 5, w: 92, dur: 5.3, delay: -0.9 },
+  { src: "/clutter/c12.webp", width: 240, height: 240, left: "66%", top: "88%", rot: -9, w: 74, dur: 6.6, delay: -2 },
 ] as const;
 
 export const ORB_STYLES: Record<string, string> = {

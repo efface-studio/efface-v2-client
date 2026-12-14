@@ -1,8 +1,28 @@
 @import "tailwindcss";
-/* Pretendard Variable, dynamic subset — bundled and served from our own origin
-   (no third-party CSS on the critical path); each unicode-range file is only
-   fetched when the page uses it. */
+/* Fallback for characters added after the last run of scripts/subset-ui-font.py. */
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+/* Same source glyphs as the dynamic subsets, grouped for the current copy. */
+@font-face {
+  font-family: "Efface Text";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/efface-text.woff2") format("woff2");
+}
+
+/* Keep the Korean name and punctuation on English pages without the full copy. */
+@font-face {
+  font-family: "Efface Text EN";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/efface-text-en.woff2") format("woff2");
+}
+
+html:lang(en) {
+  --font-copy: "Efface Text EN";
+}
 
 /* ─────────────────────────────────────────────────────────────
    efface — v2 design tokens (dark)
@@ -25,7 +45,8 @@
   --color-accent: #3b62e5;
   --color-accent-bright: #6183ff;
 
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+  --font-sans: var(--font-primary, "Pretendard Variable"), var(--font-copy, "Efface Text"),
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     monospace;
@@ -542,10 +563,45 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce), (scripting: none) {
+  /* Motion writes the hidden initial state inline during server rendering. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .policy-anim {
     opacity: 1;
     transform: none;
     filter: none;
+  }
+}
+
+/* Without the scroll handlers, keep the same content readable in document flow. */
+@media (scripting: none) {
+  /* The normal header scroll listener is unavailable. */
+  header.fixed { position: absolute; }
+  #efface, #capabilities,
+  #efface > div, #capabilities > div {
+    height: auto !important;
+    position: relative !important;
+  }
+
+  #efface, #capabilities { padding-block: 6rem; }
+  #efface > div > [aria-hidden], [data-runway] { display: none; }
+  #efface p:last-child span { color: inherit !important; }
+  [data-tour="featured"] .sticky { position: static; }
+  .featured-grid ul { overflow-x: auto; }
+  .footer-wipe { mask-image: none !important; }
+
+  .featured-grid li, #capabilities [data-l], #capabilities p,
+  .cap-card, .cap-chip, .cap-card [data-row], .footer-meta, .footer-bar {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  @media (max-width: 767px) {
+    .featured-grid, .cap-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    .cap-card { padding: 2rem 0 !important; }
   }
 }
 
