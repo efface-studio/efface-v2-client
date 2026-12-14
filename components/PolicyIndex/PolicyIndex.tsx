@@ -18,6 +18,7 @@ export default function PolicyIndex({ label, items }: PolicyIndexProps) {
           key={item.id}
           href={`#${item.id}`}
           className="policy-index__link"
+          aria-current={item.id === active ? "location" : undefined}
           data-active={item.id === active ? "" : undefined}
         >
           {item.title}

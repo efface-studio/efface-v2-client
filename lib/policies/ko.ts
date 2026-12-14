@@ -1,4 +1,5 @@
 import type { PolicyContent } from "./policies.types";
+import { refundPolicy } from "./refund";
 
 /** Korean policy documents. Drafts — the page says so explicitly. */
 export const KO: PolicyContent = {
@@ -95,9 +96,10 @@ export const KO: PolicyContent = {
         },
       ],
     },
+    refundPolicy("ko"),
     {
       id: "oss",
-      num: "03",
+      num: "04",
       kicker: "OPEN SOURCE",
       title: "오픈소스 라이선스",
       date: "최종 갱신 2026. 07. 26",
@@ -127,7 +129,7 @@ export const KO: PolicyContent = {
     },
     {
       id: "cookies",
-      num: "04",
+      num: "05",
       kicker: "COOKIES",
       title: "쿠키 정책",
       date: "시행일 2026. 07. 26",
@@ -155,7 +157,7 @@ export const KO: PolicyContent = {
     },
     {
       id: "no-email-collection",
-      num: "05",
+      num: "06",
       kicker: "EMAIL",
       title: "이메일무단수집거부",
       date: "시행일 2026. 07. 26",
@@ -168,7 +170,7 @@ export const KO: PolicyContent = {
     },
     {
       id: "security",
-      num: "06",
+      num: "07",
       kicker: "SECURITY",
       title: "보안 취약점 신고",
       date: "최종 갱신 2026. 07. 26",
@@ -191,7 +193,7 @@ export const KO: PolicyContent = {
     },
     {
       id: "copyright",
-      num: "07",
+      num: "08",
       kicker: "COPYRIGHT",
       title: "저작권 안내",
       date: "시행일 2026. 07. 26",
@@ -208,7 +210,7 @@ export const KO: PolicyContent = {
     },
     {
       id: "user-rights",
-      num: "08",
+      num: "09",
       kicker: "USER RIGHTS",
       title: "이용자의 권리 및 유의사항",
       date: "시행일 2026. 07. 26",

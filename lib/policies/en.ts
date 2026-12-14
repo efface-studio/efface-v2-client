@@ -1,4 +1,5 @@
 import type { PolicyContent } from "./policies.types";
+import { refundPolicy } from "./refund";
 
 /** English policy documents. Drafts — the page says so explicitly. */
 export const EN: PolicyContent = {
@@ -95,9 +96,10 @@ export const EN: PolicyContent = {
         },
       ],
     },
+    refundPolicy("en"),
     {
       id: "oss",
-      num: "03",
+      num: "04",
       kicker: "OPEN SOURCE",
       title: "Open Source Licenses",
       date: "Last updated 26 Jul 2026",
@@ -127,7 +129,7 @@ export const EN: PolicyContent = {
     },
     {
       id: "cookies",
-      num: "04",
+      num: "05",
       kicker: "COOKIES",
       title: "Cookie Policy",
       date: "Effective 26 Jul 2026",
@@ -155,7 +157,7 @@ export const EN: PolicyContent = {
     },
     {
       id: "no-email-collection",
-      num: "05",
+      num: "06",
       kicker: "EMAIL",
       title: "No Email Collection",
       date: "Effective 26 Jul 2026",
@@ -168,7 +170,7 @@ export const EN: PolicyContent = {
     },
     {
       id: "security",
-      num: "06",
+      num: "07",
       kicker: "SECURITY",
       title: "Report a Vulnerability",
       date: "Last updated 26 Jul 2026",
@@ -191,7 +193,7 @@ export const EN: PolicyContent = {
     },
     {
       id: "copyright",
-      num: "07",
+      num: "08",
       kicker: "COPYRIGHT",
       title: "Copyright Notice",
       date: "Effective 26 Jul 2026",
@@ -208,7 +210,7 @@ export const EN: PolicyContent = {
     },
     {
       id: "user-rights",
-      num: "08",
+      num: "09",
       kicker: "USER RIGHTS",
       title: "User Rights & Notices",
       date: "Effective 26 Jul 2026",

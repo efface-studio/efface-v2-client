@@ -451,7 +451,7 @@ body {
 .policy-date {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #55555e;
+  color: var(--color-fg-dim);
   margin-bottom: 26px;
 }
 .policy-anim {
@@ -541,7 +541,7 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   .policy-anim {
     opacity: 1;
     transform: none;
