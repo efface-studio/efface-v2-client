@@ -11,6 +11,19 @@
   src: url("./fonts/efface-text.woff2") format("woff2");
 }
 
+/* Keep the Korean name and punctuation on English pages without the full copy. */
+@font-face {
+  font-family: "Efface Text EN";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("./fonts/efface-text-en.woff2") format("woff2");
+}
+
+html:lang(en) {
+  --font-copy: "Efface Text EN";
+}
+
 /* ─────────────────────────────────────────────────────────────
    efface — v2 design tokens (dark)
    Black canvas, near-white ink, single royal-blue accent sampled
@@ -32,7 +45,7 @@
   --color-accent: #3b62e5;
   --color-accent-bright: #6183ff;
 
-  --font-sans: var(--font-primary, "Pretendard Variable"), "Efface Text",
+  --font-sans: var(--font-primary, "Pretendard Variable"), var(--font-copy, "Efface Text"),
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
