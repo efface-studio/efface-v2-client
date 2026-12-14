@@ -25,3 +25,6 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Check search metadata, links and icons
+        run: npm run test:seo
