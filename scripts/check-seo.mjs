@@ -155,10 +155,16 @@ async function audit(base) {
       }
       if (path) {
         const listed = Array.from(row.matchAll(/<image:loc>([^<]+)<\/image:loc>/g), ([, url]) => url);
-        const displayed = tags(html, "img").filter((img) => img.src && img.alt).map((img) => absolute(img.src));
+        const photos = tags(html, "img").filter((img) => img.src && img.alt);
+        const displayed = photos.map((img) => absolute(img.src));
         const expected = path === "/jiwan-seo" ? [find("Person").image] : page.mainEntity.image;
         assert.deepEqual(listed, expected, "Sitemap images for " + route);
         assert.equal(new Set(listed).size, listed.length);
+        if (work.includes(path)) {
+          const priority = photos.filter((img) => img.fetchpriority === "high");
+          assert.deepEqual(priority.map((img) => absolute(img.src)), [listed[0]], "Lead image for " + route);
+          assert.equal(priority[0].loading, "eager", route);
+        }
         for (const url of listed) {
           const image = new URL(url);
           assert.equal(image.origin, site.origin);
@@ -168,6 +174,8 @@ async function audit(base) {
       }
       const hrefs = tags(html, "a").map((link) => link.href);
       if (!path) {
+        const priority = tags(html, "img").filter((img) => img.fetchpriority === "high");
+        assert.ok(!priority.some((img) => img.src?.startsWith("/work/")), "Unexpected project preload on " + route);
         assert.ok(hrefs.includes("/") && hrefs.includes("/ko"), "Language links for " + lang);
         assert.equal(find("WebSite").url, site.href);
         assert.equal(find("Organization").founder["@id"], find("Person")["@id"]);

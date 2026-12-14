@@ -174,7 +174,8 @@ export default function WorkDetail({ projects, standalone }: WorkDetailProps) {
                   src={src}
                   alt={t(screens ? "screenAlt" : "shotAlt", { name: project.name, n: i + 1 })}
                   {...(screens ? { width: SCREEN_W, height: SCREEN_H } : shotSize(project.key, 720))}
-                  loading="lazy"
+                  loading={standalone && i === 0 ? "eager" : "lazy"}
+                  fetchPriority={standalone && i === 0 ? "high" : undefined}
                   data-zoom
                   tabIndex={0}
                   className={cn(
