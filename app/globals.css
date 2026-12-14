@@ -280,15 +280,39 @@ body {
 .footer-business__brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 13px;
   width: fit-content;
   margin-bottom: 18px;
   color: #ededef;
   font-family: "Space Grotesk", "Pretendard Variable", sans-serif;
   font-size: 26px;
   font-weight: 700;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.035em;
   line-height: 1;
+}
+.footer-business__mark {
+  position: relative;
+  width: 26px;
+  height: 26px;
+}
+.footer-business__mark::before,
+.footer-business__mark::after {
+  content: "";
+  position: absolute;
+}
+.footer-business__mark::before {
+  inset: 0 auto auto 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  background: #3b82f6;
+}
+.footer-business__mark::after {
+  inset: auto 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: #e8e8ec;
 }
 .footer-business__details {
   display: flex;

@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import LogoMark from "@/components/LogoMark";
 
 export default function FooterBusiness() {
   const t = useTranslations("Footer.business");
@@ -8,7 +7,7 @@ export default function FooterBusiness() {
   return (
     <div className="footer-business">
       <h2 className="footer-business__brand">
-        <LogoMark className="size-7" />
+        <span className="footer-business__mark" aria-hidden="true" />
         {t("brand")}
       </h2>
 
