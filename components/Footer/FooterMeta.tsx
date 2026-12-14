@@ -37,12 +37,14 @@ function RowMark({ mark }: { mark: NonNullable<FooterRow["mark"]> }) {
 /** A meta value — with its mark, if any — linked when the copy gives it a target. */
 function RowValue({ row }: { row: FooterRow }) {
   const body = (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 7, whiteSpace: "nowrap" }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 7 }}>
       {row.v}
       {row.mark && <RowMark mark={row.mark} />}
     </span>
   );
-  if (!row.href) return <span style={{ color: "#A9A9B2" }}>{body}</span>;
+  if (!row.href) {
+    return <span style={{ color: "#A9A9B2", minWidth: 0, overflowWrap: "anywhere" }}>{body}</span>;
+  }
   const external = row.href.startsWith("http");
   return (
     <a
