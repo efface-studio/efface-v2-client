@@ -153,9 +153,15 @@ async function audit(base) {
       for (const symbol of symbols) {
         assert.ok(markIds.has(symbol.href.split("#")[1]), route + " missing " + symbol.href);
       }
+      const pageImages = tags(html, "img");
+      for (const img of pageImages) {
+        if (!/^\/(stack|work\/rooti\/clients|about\/career)\//.test(img.src)) continue;
+        assert.ok(Number(img.width) > 0 && Number(img.height) > 0, route + " unsized " + img.src);
+        images.add(img.src);
+      }
       if (path) {
         const listed = Array.from(row.matchAll(/<image:loc>([^<]+)<\/image:loc>/g), ([, url]) => url);
-        const photos = tags(html, "img").filter((img) => img.src && img.alt);
+        const photos = pageImages.filter((img) => img.src && img.alt);
         const displayed = photos.map((img) => absolute(img.src));
         const expected = path === "/jiwan-seo" ? [find("Person").image] : page.mainEntity.image;
         assert.deepEqual(listed, expected, "Sitemap images for " + route);
@@ -174,7 +180,7 @@ async function audit(base) {
       }
       const hrefs = tags(html, "a").map((link) => link.href);
       if (!path) {
-        const priority = tags(html, "img").filter((img) => img.fetchpriority === "high");
+        const priority = pageImages.filter((img) => img.fetchpriority === "high");
         assert.ok(!priority.some((img) => img.src?.startsWith("/work/")), "Unexpected project preload on " + route);
         assert.ok(hrefs.includes("/") && hrefs.includes("/ko"), "Language links for " + lang);
         assert.equal(find("WebSite").url, site.href);
