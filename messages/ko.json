@@ -14,7 +14,7 @@
     }
   },
   "Hero": {
-    "titleLine1": "Erase the complexity.",
+    "titleLine1": "Erase the <accent>complexity.</accent>",
     "titleLine2": "Keep the effect.",
     "sub": "An engineering team working across AI, web, and apps. We go deep on the tech and ship products that hold up."
   },
@@ -671,29 +671,22 @@
     }
   },
   "Footer": {
-    "tagline": "복잡함은 ~지우고~, 효과만 남깁니다.",
+    "tagline": "<strike>Erase</strike> the <accent>complexity.</accent> Keep the effect.",
+    "business": {
+      "brand": "efface",
+      "nameLabel": "상호",
+      "name": "이페이스 (efface)",
+      "representativeLabel": "대표자",
+      "representative": "서지완",
+      "representativeUrl": "https://www.linkedin.com/in/xixn2",
+      "addressLabel": "주소",
+      "address": "서울특별시 구로구 디지털로32가길 96",
+      "registrationLabel": "사업자등록번호",
+      "registrationNumber": "245-08-03396",
+      "emailLabel": "문의",
+      "email": "contact@efface.dev"
+    },
     "groups": [
-      {
-        "label": "COMPANY",
-        "rows": [
-          {
-            "k": "상호",
-            "v": "efface",
-            "mark": "logo"
-          },
-          {
-            "k": "대표",
-            "v": "서지완",
-            "href": "https://www.linkedin.com/in/xixn2",
-            "mark": "linkedin"
-          },
-          {
-            "k": "소재지",
-            "v": "서울, 대한민국",
-            "mark": "kr"
-          }
-        ]
-      },
       {
         "label": "CONTACT",
         "rows": [

@@ -4,14 +4,12 @@ import type { RefObject } from "react";
 import { Link } from "@/i18n/navigation";
 import type { FooterBottomLink } from "./Footer.types";
 
-/** Copyright line and secondary links. */
+/** Secondary footer links. */
 export default function FooterBar({
   hostRef,
-  rights,
   links,
 }: {
   hostRef: RefObject<HTMLDivElement | null>;
-  rights: string;
   links: FooterBottomLink[];
 }) {
   return (
@@ -19,7 +17,7 @@ export default function FooterBar({
       ref={hostRef}
       style={{
         display: "flex",
-        justifyContent: "space-between",
+        justifyContent: "flex-end",
         alignItems: "center",
         gap: 24,
         flexWrap: "wrap",
@@ -29,7 +27,6 @@ export default function FooterBar({
         opacity: 0,
       }}
     >
-      <div style={{ fontSize: 13, color: "#55555E" }}>{rights}</div>
       <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
         {links.map((l) => (
           <Link

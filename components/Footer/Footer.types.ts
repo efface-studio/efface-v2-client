@@ -5,8 +5,6 @@ export interface FooterRow {
   k: string;
   v: string;
   href?: string;
-  /** Small mark after the value: the efface logo, a LinkedIn badge, a flag. */
-  mark?: "logo" | "linkedin" | "kr";
 }
 
 export interface FooterGroup {
@@ -25,13 +23,6 @@ export interface FooterPolicy {
 export interface FooterBottomLink {
   t: string;
   href: string;
-}
-
-/** A tagline split around its `~struck~` word. */
-export interface FooterTagline {
-  before: string;
-  struck: string;
-  after: string;
 }
 
 /** DOM handles the footer's entrance sequence paints into. */

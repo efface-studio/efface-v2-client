@@ -14,7 +14,7 @@
     }
   },
   "Hero": {
-    "titleLine1": "Erase the complexity.",
+    "titleLine1": "Erase the <accent>complexity.</accent>",
     "titleLine2": "Keep the effect.",
     "sub": "An engineering team working across AI, web, and apps. We go deep on the tech and ship products that hold up."
   },
@@ -671,29 +671,22 @@
     }
   },
   "Footer": {
-    "tagline": "~Erase~ the complexity. Keep the effect.",
+    "tagline": "<strike>Erase</strike> the <accent>complexity.</accent> Keep the effect.",
+    "business": {
+      "brand": "efface",
+      "nameLabel": "Business name",
+      "name": "efface",
+      "representativeLabel": "Representative",
+      "representative": "Jiwan SEO",
+      "representativeUrl": "https://www.linkedin.com/in/xixn2",
+      "addressLabel": "Address",
+      "address": "96 Digital-ro 32ga-gil, Guro-gu, Seoul, Republic of Korea",
+      "registrationLabel": "Business registration number",
+      "registrationNumber": "245-08-03396",
+      "emailLabel": "Email",
+      "email": "contact@efface.dev"
+    },
     "groups": [
-      {
-        "label": "COMPANY",
-        "rows": [
-          {
-            "k": "Name",
-            "v": "efface",
-            "mark": "logo"
-          },
-          {
-            "k": "Founder",
-            "v": "Jiwan SEO",
-            "href": "https://www.linkedin.com/in/xixn2",
-            "mark": "linkedin"
-          },
-          {
-            "k": "Based in",
-            "v": "Seoul, Korea",
-            "mark": "kr"
-          }
-        ]
-      },
       {
         "label": "CONTACT",
         "rows": [
