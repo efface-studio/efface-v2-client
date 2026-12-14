@@ -14,7 +14,7 @@
     }
   },
   "Hero": {
-    "titleLine1": "Erase the complexity.",
+    "titleLine1": "Erase the <accent>complexity.</accent>",
     "titleLine2": "Keep the effect.",
     "sub": "An engineering team working across AI, web, and apps. We go deep on the tech and ship products that hold up."
   },

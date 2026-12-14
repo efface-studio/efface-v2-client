@@ -92,7 +92,11 @@ export default function Hero() {
       >
         <div className="max-w-2xl">
           <h1 id="hero-title" className="text-[2.75rem] font-semibold leading-[1.04] tracking-tight sm:text-6xl md:text-7xl">
-            <span className="rise-in rise-d1 block">{t("titleLine1")}</span>
+            <span className="rise-in rise-d1 block">
+              {t.rich("titleLine1", {
+                accent: (text) => <span className="text-accent-bright">{text}</span>,
+              })}
+            </span>
             <span className="rise-in rise-d2 block">{t("titleLine2")}</span>
           </h1>
 
