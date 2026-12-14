@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/lib/seo";
 import { getPolicies } from "@/lib/policies";
 import LogoMark from "@/components/LogoMark";
 import PolicyIndex from "@/components/PolicyIndex";
@@ -18,13 +19,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const p = getPolicies(locale);
-  return {
-    title: p.pageTitle,
-    description: p.pageLead,
-    // drafts, and not content we want ranking above the product pages
-    robots: { index: false, follow: true },
-  };
+  return pageMetadata(locale, getPolicies(locale));
 }
 
 export default async function PoliciesPage({

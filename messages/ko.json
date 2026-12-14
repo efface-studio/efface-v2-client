@@ -1,7 +1,28 @@
 {
   "Meta": {
-    "title": "efface — Erase the complexity. Keep the effect.",
-    "description": "efface는 AI와 웹·앱 프로덕트를 만드는 개발 스튜디오입니다. 군더더기를 덜어내고, 잘 작동하는 것만 남깁니다."
+    "home": {
+      "title": "efface(이페이스) | AI·웹·앱 개발 스튜디오",
+      "description": "서지완(Jiwan SEO)이 설립한 이페이스(efface)는 AI 서비스와 웹·앱을 개발합니다. 외주 개발과 자체 프로젝트를 다루는 팀의 기술과 화소, 루티, 하이네스트 개발 사례를 소개합니다."
+    },
+    "hwaso": {
+      "title": "화소(畫所) | 실시간 미술품 경매 웹·앱 개발 | 이페이스",
+      "description": "미술품과 골동품을 거래하는 화소의 웹·iOS·Android 앱 개발 사례입니다. 이페이스가 실시간 입찰가를 동기화하고 마감 직전의 입찰과 결제를 처리한 방법을 소개합니다."
+    },
+    "rooti": {
+      "title": "루티 V2 | AI 근무 관리 서비스 개발 참여 | 이페이스",
+      "description": "이페이스가 개발에 참여한 루티(Rooti) V2입니다. 근로자와 보호자, 기업을 위한 웹·앱에서 문자인식(OCR)과 AI로 서류를 분류하고 판독합니다."
+    },
+    "hinest": {
+      "title": "하이네스트(HiNest) | 사내 협업 도구 개발 | 이페이스",
+      "description": "전자결재와 팀 채팅, 프로젝트와 문서 관리를 한곳에 모은 하이네스트 개발 사례입니다. 이페이스가 하나의 웹 코드로 모바일과 데스크톱 앱을 만든 과정을 소개합니다."
+    },
+    "profile": {
+      "title": "서지완(Jiwan SEO) | 이페이스 창업자·풀스택 개발자",
+      "description": "efface(이페이스) 창업자이자 CTO인 서지완(Jiwan SEO)의 프로필입니다. 웹과 iOS 앱 개발 경력, LLM과 검색 증강 생성(RAG), AWS 인프라 운영 경험을 소개합니다."
+    },
+    "alternateName": "이페이스",
+    "givenName": "지완",
+    "familyName": "서"
   },
   "Nav": {
     "menu": "메뉴",

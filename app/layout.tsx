@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-// Next also discovers app/favicon.ico and the original scalable app/icon.svg.
+// Next automatically prepends the multi-size app/favicon.ico.
 export const metadata: Metadata = {
   icons: {
-    icon: { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
     apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
   },
 };

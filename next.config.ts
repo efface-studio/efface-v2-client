@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
     // render-blocking request — one less round trip before first paint.
     inlineCss: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www\\.efface\\.dev" }],
+        destination: "https://efface.dev/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
@@ -21,6 +31,12 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      // The interactive code viewer loads these files directly. Keep them
+      // crawlable so search engines can read the noindex response header.
+      ...["/build-source.json", "/build-source/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
       {
         // Long-cache the hero video and static media (immutable filenames).
         source: "/:file(.*\\.(?:mp4|webm|jpg|png|svg|woff2))",

@@ -1,4 +1,6 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { getPathname } from "@/i18n/navigation";
+import { isPublicProject, projectPath } from "@/lib/projectPages";
 import WorkFeaturedLinks from "./WorkFeaturedLinks";
 import WorkIconTile from "./WorkIconTile";
 import WorkPlatforms from "./WorkPlatforms";
@@ -9,6 +11,11 @@ import type { WorkFeaturedInfoProps } from "./Work.types";
  *  the pinned scene. */
 export default function WorkFeaturedInfo({ project, links, more }: WorkFeaturedInfoProps) {
   const t = useTranslations("Work.featured");
+  const locale = useLocale();
+  const href = isPublicProject(project.key)
+    ? getPathname({ locale, href: projectPath(project.key) })
+    : undefined;
+  const Details = href ? "a" : "button";
 
   return (
     <>
@@ -35,16 +42,18 @@ export default function WorkFeaturedInfo({ project, links, more }: WorkFeaturedI
           </p>
         </div>
         {more && (
-          <button
-            type="button"
+          <Details
+            href={href}
+            type={href ? undefined : "button"}
             data-project={project.key}
+            aria-label={`${project.name} ${t("more")}`}
             className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 self-center text-sm font-medium text-fg transition-colors hover:text-accent-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {t("more")}
             <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3" fill="none">
               <path d="M4.5 2.5 8 6 4.5 9.5" stroke="currentColor" strokeWidth="1.4" />
             </svg>
-          </button>
+          </Details>
         )}
       </div>
       {project.desc && (

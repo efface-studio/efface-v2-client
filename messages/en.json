@@ -1,7 +1,28 @@
 {
   "Meta": {
-    "title": "efface — Erase the complexity. Keep the effect.",
-    "description": "efface is a development studio building AI, web, and app products. We strip away the clutter and keep only what works."
+    "home": {
+      "title": "efface | AI, Web & Mobile App Development Studio",
+      "description": "Jiwan SEO founded efface, a software studio based in Seoul. Explore our custom development work, AI services and web and mobile projects including Hwaso, Rooti and HiNest."
+    },
+    "hwaso": {
+      "title": "Hwaso | Live Art Auctions for Web, iOS and Android | efface",
+      "description": "How efface built Hwaso, a marketplace for art and antiques with real-time bidding, automatic auction extensions and a shared API for web and mobile apps."
+    },
+    "rooti": {
+      "title": "Rooti V2 | AI Document Processing and Work Management | efface",
+      "description": "Explore our work on Rooti V2, a platform for workers with disabilities, caregivers and employers. It uses OCR and AI to classify and read employment documents."
+    },
+    "hinest": {
+      "title": "HiNest | Workplace Collaboration Apps for Hivits | efface",
+      "description": "How efface brought approvals, team chat, projects and documents into HiNest and shipped apps for iOS, Android, macOS and Windows from one web codebase."
+    },
+    "profile": {
+      "title": "Jiwan SEO (서지완) | Founder of efface & Full-Stack Developer",
+      "description": "Jiwan SEO is the founder and CTO of efface. Explore his work in web and iOS development, AI retrieval systems and cloud infrastructure."
+    },
+    "alternateName": "이페이스",
+    "givenName": "Jiwan",
+    "familyName": "SEO"
   },
   "Nav": {
     "menu": "Menu",

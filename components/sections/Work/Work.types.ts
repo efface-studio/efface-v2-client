@@ -106,9 +106,9 @@ export interface WorkFeaturedInfoProps {
   more?: boolean;
 }
 
-export interface WorkDetailProps {
-  projects: WorkProject[];
-}
+export type WorkDetailProps =
+  | { projects: WorkProject[]; standalone?: never }
+  | { standalone: WorkProject; projects?: never };
 
 /** A featured project paired with its copy. */
 export interface WorkFeaturedItem {
