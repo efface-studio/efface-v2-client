@@ -1,7 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import * as motion from "motion/react-m";
 import { DURATION, menuItem, overlayFade } from "@/lib/motion";
 import LanguageToggle from "@/components/LanguageToggle";
 import { NAV_ITEMS } from "./Nav.constants";

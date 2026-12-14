@@ -1,5 +1,6 @@
 import { setRequestLocale } from "next-intl/server";
 import Nav from "@/components/Nav";
+import HomeMotion from "@/components/HomeMotion";
 import StructuredData from "@/components/StructuredData";
 import { pageMetadata } from "@/lib/seo";
 import Hero from "@/components/sections/Hero";
@@ -27,7 +28,7 @@ export default async function Home({
   setRequestLocale(locale);
 
   return (
-    <>
+    <HomeMotion>
       <StructuredData page="home" />
       <Nav />
       <span id="top" aria-hidden />
@@ -44,6 +45,6 @@ export default async function Home({
       <Footer />
       <ProfilePanel />
       <BuildStage />
-    </>
+    </HomeMotion>
   );
 }

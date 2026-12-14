@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef } from "react";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import { fadeUp } from "@/lib/motion";
 import { elementProgress, useScrollMotion } from "@/lib/scrollMotion";
