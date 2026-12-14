@@ -39,6 +39,11 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
+      {
+        // Browser icon paths are stable across releases and must revalidate.
+        source: "/:icon(apple-touch-icon\\.png|icon-192\\.png|icon\\.svg)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, must-revalidate" }],
+      },
     ];
   },
 };

@@ -8,7 +8,8 @@ export const metadata: Metadata = {
       { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
       { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
-    apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+    // A missing icon was previously cached at the unversioned URL.
+    apple: { url: "/apple-touch-icon.png?v=1", type: "image/png", sizes: "180x180" },
   },
 };
 

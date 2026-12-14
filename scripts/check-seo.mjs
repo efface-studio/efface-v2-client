@@ -68,6 +68,7 @@ async function audit(base) {
   assert.equal(rows.length, paths.length * 2);
   const titles = new Set();
   const descriptions = new Set();
+  const images = new Set();
 
   for (const [lang, prefix] of [["ko", "/ko"], ["en", ""]]) {
     for (const path of [...paths, "/policies"]) {
@@ -77,6 +78,12 @@ async function audit(base) {
       const html = await response.text();
       const head = html.split("</head>")[0];
       const links = tags(head, "link");
+      for (const icon of ["/favicon.ico", "/icon.svg", "/icon-192.png", "/apple-touch-icon.png"]) {
+        const rel = icon === "/apple-touch-icon.png" ? "apple-touch-icon" : "icon";
+        const link = links.find((item) => item.rel === rel && item.href.split("?")[0] === icon);
+        assert.ok(link, route + " missing " + icon);
+        images.add(link.href);
+      }
       const meta = tags(head, "meta");
       const field = (key) => meta.find((tag) => (tag.name || tag.property) === key)?.content;
       assert.equal(tags(head, "html")[0]?.lang, lang, route);
@@ -86,6 +93,10 @@ async function audit(base) {
       assert.equal(new URL(field("og:url")).href, canonical);
       assert.equal(field("og:locale"), lang === "ko" ? "ko_KR" : "en_US");
       assert.equal(field("twitter:card"), "summary_large_image");
+      assert.equal(field("twitter:image"), field("og:image"));
+      const preview = new URL(field("og:image"));
+      assert.equal(preview.origin, site.origin);
+      images.add(preview.pathname + preview.search);
       if (path === "/policies") {
         assert.match(field("robots"), /\bnoindex\b/);
         continue;
@@ -120,9 +131,6 @@ async function audit(base) {
         assert.equal(find("Organization").founder["@id"], find("Person")["@id"]);
         assert.deepEqual(page.hasPart.map((part) => part.url), work.map((item) => absolute(prefix + item)));
         for (const item of [...work, "/jiwan-seo"]) assert.ok(hrefs.includes(prefix + item), item);
-        for (const icon of ["/favicon.ico", "/icon.svg", "/icon-192.png", "/apple-touch-icon.png"]) {
-          assert.ok(links.some((link) => link.rel.endsWith("icon") && link.href.split("?")[0] === icon), icon);
-        }
       } else if (path === "/jiwan-seo") {
         assert.ok(hrefs.includes((prefix || "/") + "#about"));
         assert.equal(page.mainEntity["@id"], find("Person")["@id"]);
@@ -141,10 +149,25 @@ async function audit(base) {
     assert.match(response.headers.get("x-robots-tag"), /noindex/i);
     await response.body?.cancel();
   }
-  for (const path of ["/icon.svg", "/icon-192.png", "/apple-touch-icon.png", "/og.jpg?v=2"]) {
+  // Test the exact URLs in the page, including versioned CDN cache keys.
+  for (const path of images) {
     const response = await read(path);
     assert.match(response.headers.get("content-type"), /^image\//);
-    assert.ok((await response.arrayBuffer()).byteLength);
+    const image = Buffer.from(await response.arrayBuffer());
+    assert.ok(image.byteLength, path);
+    if (path.startsWith("/apple-touch-icon.png") || path.startsWith("/icon-192.png")) {
+      const size = path.startsWith("/apple") ? 180 : 192;
+      assert.equal(image.readUInt32BE(16), size, path);
+      assert.equal(image.readUInt32BE(20), size, path);
+    }
+  }
+  // Report the optional fallback separately when no page advertises it.
+  if (!images.has("/apple-touch-icon.png")) {
+    const fallback = await fetch(new URL("/apple-touch-icon.png", base), {
+      method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(20000),
+    });
+    if (fallback.ok) assert.match(fallback.headers.get("content-type"), /^image\/png/);
+    else console.warn("Unversioned /apple-touch-icon.png returned HTTP " + fallback.status);
   }
   const ico = Buffer.from(await (await read("/favicon.ico")).arrayBuffer());
   assert.equal(ico.readUInt16LE(0), 0); // Reserved
