@@ -672,28 +672,19 @@
   },
   "Footer": {
     "tagline": "~Erase~ the complexity. Keep the effect.",
+    "business": {
+      "brand": "efface",
+      "nameLabel": "Legal name",
+      "name": "㈜이페이스",
+      "representativeLabel": "Representative",
+      "representative": "Jiwan SEO",
+      "representativeUrl": "https://www.linkedin.com/in/xixn2",
+      "addressLabel": "Contact address",
+      "address": "Unit 510, 96 Digital-ro 32ga-gil, Guro-gu, Seoul, Republic of Korea",
+      "emailLabel": "Email",
+      "email": "contact@efface.dev"
+    },
     "groups": [
-      {
-        "label": "COMPANY",
-        "rows": [
-          {
-            "k": "Legal name",
-            "v": "㈜이페이스",
-            "mark": "logo"
-          },
-          {
-            "k": "Founder",
-            "v": "Jiwan SEO",
-            "href": "https://www.linkedin.com/in/xixn2",
-            "mark": "linkedin"
-          },
-          {
-            "k": "Based in",
-            "v": "Seoul, Korea",
-            "mark": "kr"
-          }
-        ]
-      },
       {
         "label": "CONTACT",
         "rows": [

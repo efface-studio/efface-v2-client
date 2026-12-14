@@ -5,8 +5,6 @@ export interface FooterRow {
   k: string;
   v: string;
   href?: string;
-  /** Small mark after the value: the efface logo, a LinkedIn badge, a flag. */
-  mark?: "logo" | "linkedin" | "kr";
 }
 
 export interface FooterGroup {

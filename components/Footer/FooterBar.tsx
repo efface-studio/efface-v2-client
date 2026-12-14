@@ -2,16 +2,18 @@
 
 import type { RefObject } from "react";
 import { Link } from "@/i18n/navigation";
-import type { FooterBottomLink } from "./Footer.types";
+import type { FooterBottomLink, FooterTagline } from "./Footer.types";
 
-/** Copyright line and secondary links. */
+/** Footer tagline and secondary links. */
 export default function FooterBar({
   hostRef,
-  rights,
+  tagline,
+  strikeRef,
   links,
 }: {
   hostRef: RefObject<HTMLDivElement | null>;
-  rights: string;
+  tagline: FooterTagline;
+  strikeRef: RefObject<HTMLSpanElement | null>;
   links: FooterBottomLink[];
 }) {
   return (
@@ -29,7 +31,32 @@ export default function FooterBar({
         opacity: 0,
       }}
     >
-      <div style={{ fontSize: 13, color: "#55555E" }}>{rights}</div>
+      <p className="footer-tagline">
+        {tagline.before}
+        {tagline.struck && (
+          <span
+            style={{ position: "relative", display: "inline-block", color: "#6E6E78" }}
+          >
+            {tagline.struck}
+            <span
+              ref={strikeRef}
+              aria-hidden
+              style={{
+                position: "absolute",
+                left: "-3%",
+                right: "-3%",
+                top: "53%",
+                height: "0.07em",
+                borderRadius: 2,
+                background: "#3B82F6",
+                transform: "scaleX(0)",
+                transformOrigin: "left",
+              }}
+            />
+          </span>
+        )}
+        {tagline.after}
+      </p>
       <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
         {links.map((l) => (
           <Link

@@ -672,28 +672,19 @@
   },
   "Footer": {
     "tagline": "복잡함은 ~지우고~, 효과만 남깁니다.",
+    "business": {
+      "brand": "efface",
+      "nameLabel": "상호명(법인)",
+      "name": "주식회사 이페이스",
+      "representativeLabel": "대표자",
+      "representative": "서지완",
+      "representativeUrl": "https://www.linkedin.com/in/xixn2",
+      "addressLabel": "문의 주소",
+      "address": "서울특별시 구로구 디지털로32가길 96, 510호(구로동, 동광타워)",
+      "emailLabel": "문의",
+      "email": "contact@efface.dev"
+    },
     "groups": [
-      {
-        "label": "COMPANY",
-        "rows": [
-          {
-            "k": "법인명",
-            "v": "㈜이페이스",
-            "mark": "logo"
-          },
-          {
-            "k": "대표",
-            "v": "서지완",
-            "href": "https://www.linkedin.com/in/xixn2",
-            "mark": "linkedin"
-          },
-          {
-            "k": "소재지",
-            "v": "서울, 대한민국",
-            "mark": "kr"
-          }
-        ]
-      },
       {
         "label": "CONTACT",
         "rows": [
