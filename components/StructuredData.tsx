@@ -39,6 +39,14 @@ export default async function StructuredData({ page }: { page: Page }) {
         ...brand,
         url: siteUrl.href,
         logo: new URL("/icon-192.png", siteUrl).href,
+        ...(page === "home" && {
+          email: t("Footer.business.email"),
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: t("Footer.business.address"),
+            addressCountry: "KR",
+          },
+        }),
         sameAs: ["https://github.com/efface-studio"],
         founder,
       },
