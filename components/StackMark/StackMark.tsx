@@ -16,8 +16,8 @@ export default function StackMark({ item, className }: StackMarkProps) {
     return <icon.Glyph aria-hidden className={cn(size, "text-fg-faint")} strokeWidth={1.75} />;
   }
   return (
-    <svg aria-hidden viewBox="0 0 24 24" className={size} fill={icon.color}>
-      <path d={icon.path} />
+    <svg aria-hidden viewBox="0 0 24 24" className={size}>
+      <use href={`/stack/marks.svg#${icon.id}`} />
     </svg>
   );
 }

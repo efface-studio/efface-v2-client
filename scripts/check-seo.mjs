@@ -89,6 +89,10 @@ async function audit(base) {
   const titles = new Set();
   const descriptions = new Set();
   const images = new Set();
+  const marks = await read("/stack/marks.svg");
+  assert.match(marks.headers.get("content-type"), /^image\/svg\+xml/);
+  assert.match(marks.headers.get("x-robots-tag") || "", /noindex/);
+  const markIds = new Set(tags(await marks.text(), "path").map((tag) => tag.id));
 
   for (const [lang, prefix] of [["ko", "/ko"], ["en", ""]]) {
     for (const path of [...paths, "/policies"]) {
@@ -144,6 +148,11 @@ async function audit(base) {
       const page = find(path === "/jiwan-seo" ? "ProfilePage" : "WebPage");
       assert.equal(page.url, canonical);
       assert.equal(page.inLanguage, lang);
+      const symbols = tags(html, "use").filter((tag) => tag.href?.startsWith("/stack/marks.svg#"));
+      assert.ok(symbols.length, "Missing technical logos on " + route);
+      for (const symbol of symbols) {
+        assert.ok(markIds.has(symbol.href.split("#")[1]), route + " missing " + symbol.href);
+      }
       if (path) {
         const listed = Array.from(row.matchAll(/<image:loc>([^<]+)<\/image:loc>/g), ([, url]) => url);
         const displayed = tags(html, "img").filter((img) => img.src && img.alt).map((img) => absolute(img.src));

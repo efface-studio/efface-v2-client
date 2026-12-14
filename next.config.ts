@@ -58,6 +58,14 @@ const nextConfig: NextConfig = {
         source: "/:icon(apple-touch-icon\\.png|icon-192\\.png|icon\\.svg)",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, must-revalidate" }],
       },
+      {
+        // A shared set of SVG definitions has no standalone image to index.
+        source: "/stack/marks.svg",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, must-revalidate" },
+          { key: "X-Robots-Tag", value: "noindex" },
+        ],
+      },
     ];
   },
 };
