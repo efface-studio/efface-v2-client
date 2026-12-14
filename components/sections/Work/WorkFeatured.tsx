@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 import { STAGGER } from "@/lib/motion";
 import WorkFeaturedInfo from "./WorkFeaturedInfo";
 import WorkPageFrame from "./WorkPageFrame";
-import { shotSrcSet } from "./Work.constants";
+import { shotSize, shotSrcSet } from "./Work.constants";
 import type { WorkFeaturedProps } from "./Work.types";
 
 /** Screenshot column per shot count, sized so one shot is the same width
@@ -62,8 +62,7 @@ export default function WorkFeatured({ feature, project }: WorkFeaturedProps) {
                     srcSet={shotSrcSet(src)}
                     sizes="(max-width: 767px) 33vw, 17vw"
                     alt={t("shotAlt", { name: project.name, n: i + 1 })}
-                    width={720}
-                    height={1565}
+                    {...shotSize(feature.key, 360)}
                     loading="lazy"
                     data-zoom
                     tabIndex={0}

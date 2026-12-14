@@ -11,6 +11,7 @@ import WorkIconTile from "./WorkIconTile";
 import WorkPageFrame from "./WorkPageFrame";
 import StackMark from "@/components/StackMark";
 import {
+  shotSize,
   WORK_CLIENTS,
   WORK_FEATURED,
   WORK_ICONS,
@@ -172,8 +173,7 @@ export default function WorkDetail({ projects, standalone }: WorkDetailProps) {
                 <img
                   src={src}
                   alt={t(screens ? "screenAlt" : "shotAlt", { name: project.name, n: i + 1 })}
-                  width={screens ? SCREEN_W : 720}
-                  height={screens ? SCREEN_H : 1565}
+                  {...(screens ? { width: SCREEN_W, height: SCREEN_H } : shotSize(project.key, 720))}
                   loading="lazy"
                   data-zoom
                   tabIndex={0}

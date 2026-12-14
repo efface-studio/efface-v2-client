@@ -132,6 +132,13 @@ export const WORK_STACKS: Record<string, WorkStackGroup[]> = {
  *  `shot-N-360.webp` beside it for small screens. */
 export const shotSrcSet = (src: string) => `${src.replace(/\.webp$/, "-360.webp")} 360w, ${src} 720w`;
 
+/** Reserve the intrinsic size before the lazy image is decoded. The 360w
+ *  exports round the height down to an even pixel at half size. */
+export function shotSize(key: string, width: 360 | 720) {
+  const height = key === "hinest" || key === "goms" ? 1561 : 1565;
+  return { width, height: width === 360 ? Math.floor(height / 2) : height };
+}
+
 /** Roles shown after the year in a project's detail header. efface does every
  *  part itself, so that's the default; team projects list their own. */
 export const WORK_ROLES_ALL = ["Product Manager", "FrontEnd", "BackEnd", "DevOps", "Design"];
