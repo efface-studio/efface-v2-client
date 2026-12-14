@@ -6,7 +6,7 @@ import type { WorkGroup } from "@/components/sections/Work/Work.types";
 import { WORK_FEATURED } from "@/components/sections/Work/Work.constants";
 import { routing } from "@/i18n/routing";
 import { projectKeys, projectPath } from "@/lib/projectPages";
-import { pagePath, pageUrl, siteUrl, type Page } from "@/lib/seo";
+import { pageImages, pagePath, pageUrl, siteUrl, type Page } from "@/lib/seo";
 
 /** One identity per entity across languages. Each translated document gets its own URL. */
 export default async function StructuredData({ page }: { page: Page }) {
@@ -58,7 +58,7 @@ export default async function StructuredData({ page }: { page: Page }) {
         givenName: t("Meta.givenName"),
         familyName: t("Meta.familyName"),
         url: pageUrl(locale, "/jiwan-seo"),
-        image: new URL("/about/founder-photo.webp", siteUrl).href,
+        image: pageImages("profile")[0],
         jobTitle: career.find((job) => job.key === "efface")?.role,
         worksFor: studio,
         sameAs: links.map(({ href }) => href),
@@ -97,7 +97,7 @@ export default async function StructuredData({ page }: { page: Page }) {
         name: project.name,
         description: project.desc,
         url: feature.links?.web,
-        image: feature.shots.map((src) => new URL(src, siteUrl).href),
+        image: pageImages(page),
         contributor: { ...studio, "@type": "Organization", ...brand },
       },
     });

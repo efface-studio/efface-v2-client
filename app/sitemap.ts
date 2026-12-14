@@ -1,12 +1,15 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { indexedPages, pageLanguages, pageUrl } from "@/lib/seo";
+import { indexedPages, pageImages, pageLanguages, pagePath, pageUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return indexedPages.flatMap((path) =>
-    routing.locales.map((locale) => ({
+  return indexedPages.flatMap((page) => {
+    const path = pagePath(page);
+    const images = pageImages(page);
+    return routing.locales.map((locale) => ({
       url: pageUrl(locale, path),
       alternates: { languages: pageLanguages(path) },
-    }))
-  );
+      images,
+    }));
+  });
 }

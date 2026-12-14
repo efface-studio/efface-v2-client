@@ -1,3 +1,5 @@
+export const FOUNDER_PHOTO = "/about/founder-photo.webp";
+
 /** Career logos by company key, background removed. Logos drawn in black take
  *  a white fill so they read on the dark panel; a company missing here falls
  *  back to its initial. efface uses `LogoMark` directly. */

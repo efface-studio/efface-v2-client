@@ -9,7 +9,7 @@ import LogoMark from "@/components/LogoMark";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import StackMark from "@/components/StackMark";
-import { CAREER_LOGOS } from "./ProfilePanel.constants";
+import { CAREER_LOGOS, FOUNDER_PHOTO } from "./ProfilePanel.constants";
 import type { ProfileCareer, ProfileLink, ProfileSkillGroup } from "./ProfilePanel.types";
 
 /** A company's logo as the company draws it; its initial when we carry none. */
@@ -115,7 +115,7 @@ export default function ProfilePanel({ standalone = false }: { standalone?: bool
         {/* The name sits on the photo's foot, whatever height the row takes. */}
         <div className="flex min-w-0 items-end gap-5 self-start sm:col-start-1 sm:row-start-1">
           <img
-            src="/about/founder-photo.webp"
+            src={FOUNDER_PHOTO}
             loading={standalone ? "eager" : "lazy"}
             alt={t("photoAlt")}
             width={400}

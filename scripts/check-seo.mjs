@@ -83,6 +83,7 @@ async function audit(base) {
   assert.ok(robots.includes("Sitemap: " + absolute("/sitemap.xml")));
   assert.doesNotMatch(robots, /User-agent:\s*\*\s+Disallow:\s*\/\s*$/im);
   const xml = await (await read("/sitemap.xml")).text();
+  assert.ok(xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
   const rows = Array.from(xml.matchAll(/<url>([\s\S]+?)<\/url>/g), ([, row]) => row);
   assert.equal(rows.length, paths.length * 2);
   const titles = new Set();
@@ -143,6 +144,19 @@ async function audit(base) {
       const page = find(path === "/jiwan-seo" ? "ProfilePage" : "WebPage");
       assert.equal(page.url, canonical);
       assert.equal(page.inLanguage, lang);
+      if (path) {
+        const listed = Array.from(row.matchAll(/<image:loc>([^<]+)<\/image:loc>/g), ([, url]) => url);
+        const displayed = tags(html, "img").filter((img) => img.src && img.alt).map((img) => absolute(img.src));
+        const expected = path === "/jiwan-seo" ? [find("Person").image] : page.mainEntity.image;
+        assert.deepEqual(listed, expected, "Sitemap images for " + route);
+        assert.equal(new Set(listed).size, listed.length);
+        for (const url of listed) {
+          const image = new URL(url);
+          assert.equal(image.origin, site.origin);
+          assert.ok(displayed.includes(url), route + " missing image " + url);
+          images.add(image.pathname + image.search);
+        }
+      }
       const hrefs = tags(html, "a").map((link) => link.href);
       if (!path) {
         assert.ok(hrefs.includes("/") && hrefs.includes("/ko"), "Language links for " + lang);
@@ -172,6 +186,7 @@ async function audit(base) {
   for (const path of images) {
     const response = await read(path);
     assert.match(response.headers.get("content-type"), /^image\//);
+    assert.doesNotMatch(response.headers.get("x-robots-tag") || "", /noindex/i, path);
     const image = Buffer.from(await response.arrayBuffer());
     assert.ok(image.byteLength, path);
     if (path.startsWith("/apple-touch-icon.png") || path.startsWith("/icon-192.png")) {
@@ -193,7 +208,7 @@ async function audit(base) {
   assert.equal(ico.readUInt16LE(2), 1); // Icon
   const sizes = Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico[6 + i * 16]);
   for (const size of [16, 24, 32, 48, 64]) assert.ok(sizes.includes(size));
-  console.log("SEO checks passed for " + rows.length + " indexable URLs, policies, source headers and icons.");
+  console.log("SEO checks passed for " + rows.length + " indexable URLs, redirects, policies, images and icons.");
 }
 
 const { base, child } = process.argv[2] ? { base: process.argv[2] } : await localSite();
