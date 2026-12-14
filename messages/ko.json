@@ -677,8 +677,8 @@
         "label": "COMPANY",
         "rows": [
           {
-            "k": "상호",
-            "v": "efface",
+            "k": "법인명",
+            "v": "㈜이페이스",
             "mark": "logo"
           },
           {
