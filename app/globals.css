@@ -283,13 +283,14 @@ body {
   gap: 8px;
   width: fit-content;
   margin-bottom: 18px;
-  padding: 3px 8px 3px 4px;
-  background: #fff;
   color: #0a0a0a;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 20px;
+}
+.dark .footer-business__brand {
+  color: #fff;
 }
 .footer-business__details {
   display: flex;

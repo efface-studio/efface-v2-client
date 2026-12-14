@@ -7,7 +7,10 @@ export default function FooterBusiness() {
   return (
     <div className="footer-business">
       <h2 className="footer-business__brand">
-        <img src="/efface-shop-mark.svg" alt="" width={24} height={24} />
+        <svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="32" y="32" width="58" height="58" rx="10" fill="#3b6dff" />
+          <rect x="12" y="12" width="58" height="58" rx="10" fill="currentColor" />
+        </svg>
         {t("brand")}
       </h2>
 
