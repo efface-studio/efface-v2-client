@@ -25,7 +25,9 @@ const nextConfig: NextConfig = {
       },
       // The studio has no locale negotiation. The unprefixed URL is always EN.
       { source: "/en", destination: "/", permanent: true },
-      { source: "/en/:path+", destination: "/:path*", permanent: true },
+      { source: "/en/jiwan-seo", destination: "/jiwan-seo", permanent: true },
+      { source: "/en/policies", destination: "/policies", permanent: true },
+      { source: "/en/work/:project", destination: "/work/:project", permanent: true },
     ];
   },
   async headers() {
