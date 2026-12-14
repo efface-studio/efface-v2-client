@@ -54,7 +54,7 @@ export default async function PoliciesPage({
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-[1180px] items-start gap-16 px-6 pb-32 pt-14 md:px-12 md:pt-[72px] lg:gap-[72px]">
+      <div className="mx-auto flex max-w-[1180px] flex-col gap-8 px-6 pb-32 pt-14 md:px-12 md:pt-[72px] lg:flex-row lg:items-start lg:gap-[72px]">
         <PolicyIndex
           label={navLabel}
           items={sections.map((s) => ({ id: s.id, title: s.title }))}
