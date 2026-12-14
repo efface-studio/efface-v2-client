@@ -61,6 +61,8 @@ export interface WorkFeature {
 export interface WorkClient {
   src: string;
   name: string;
+  width: number;
+  height: number;
 }
 
 export interface WorkClientsProps {

@@ -235,17 +235,17 @@ export const WORK_FEATURED: WorkFeature[] = [
  *  removed, and black type is lifted to light grey so it reads on the dark page. */
 export const WORK_CLIENTS: Record<string, WorkClient[]> = {
   rooti: [
-    { src: "/work/rooti/clients/sga.png", name: "SGA솔루션" },
-    { src: "/work/rooti/clients/yonsei.png", name: "연세올바른재활의학과의원" },
-    { src: "/work/rooti/clients/kcc.png", name: "KCC" },
-    { src: "/work/rooti/clients/bitplanet.png", name: "비트플래닛" },
-    { src: "/work/rooti/clients/kisca.png", name: "KISCA" },
-    { src: "/work/rooti/clients/kuh.png", name: "건국대학교병원" },
-    { src: "/work/rooti/clients/moez.png", name: "moez" },
-    { src: "/work/rooti/clients/useplace.png", name: "유즈플레이스" },
-    { src: "/work/rooti/clients/kpr.png", name: "KPR" },
-    { src: "/work/rooti/clients/ckd.png", name: "종근당" },
-    { src: "/work/rooti/clients/daiso.png", name: "다이소" },
+    { src: "/work/rooti/clients/sga.png", width: 390, height: 56, name: "SGA솔루션" },
+    { src: "/work/rooti/clients/yonsei.png", width: 873, height: 112, name: "연세올바른재활의학과의원" },
+    { src: "/work/rooti/clients/kcc.png", width: 200, height: 112, name: "KCC" },
+    { src: "/work/rooti/clients/bitplanet.png", width: 510, height: 60, name: "비트플래닛" },
+    { src: "/work/rooti/clients/kisca.png", width: 219, height: 112, name: "KISCA" },
+    { src: "/work/rooti/clients/kuh.png", width: 482, height: 112, name: "건국대학교병원" },
+    { src: "/work/rooti/clients/moez.png", width: 386, height: 112, name: "moez" },
+    { src: "/work/rooti/clients/useplace.png", width: 600, height: 89, name: "유즈플레이스" },
+    { src: "/work/rooti/clients/kpr.png", width: 276, height: 112, name: "KPR" },
+    { src: "/work/rooti/clients/ckd.png", width: 457, height: 112, name: "종근당" },
+    { src: "/work/rooti/clients/daiso.png", width: 482, height: 112, name: "다이소" },
   ],
 };
 

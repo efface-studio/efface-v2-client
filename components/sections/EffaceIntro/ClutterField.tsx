@@ -40,6 +40,8 @@ export default function ClutterField({
           <img
             src={c.src}
             alt=""
+            width={c.width}
+            height={c.height}
             loading="lazy"
             decoding="async"
             fetchPriority="low"
