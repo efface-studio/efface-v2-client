@@ -21,11 +21,6 @@ function RowValue({ row }: { row: FooterRow }) {
   );
 }
 
-/**
- * The meta columns. Each direct child of `.footer-meta` is a column, and the
- * entrance sequence staggers them by DOM order — so nothing else may be
- * inserted at this level.
- */
 export default function FooterMeta({
   hostRef,
   groups,
@@ -37,43 +32,66 @@ export default function FooterMeta({
   policies: FooterPolicy[];
   policyLabel: string;
 }) {
-  return (
-    <div ref={hostRef} className="footer-meta" style={{ opacity: 0 }}>
-      {groups.map((g) => (
-        <div key={g.label} className="footer-col">
-          <div className="footer-col__label" style={{ fontFamily: MONO }}>
-            {g.label}
-          </div>
-          {g.rows.map((row) => (
-            <div key={row.k} className="footer-col__row">
-              {!g.plain && <span className="footer-col__key">{row.k}</span>}
-              <RowValue row={row} />
-            </div>
-          ))}
-        </div>
-      ))}
+  const contacts = groups.filter((group) => !group.plain);
+  const linkGroups = groups.filter((group) => group.plain);
 
-      <div data-tour="policy" className="footer-col">
-        <div className="footer-col__label" style={{ fontFamily: MONO }}>
-          {policyLabel}
-        </div>
-        {policies.map((p) => (
-          <Link
-            key={p.href}
-            href={p.href}
-            className="footer-link"
-            style={{
-              width: "fit-content",
-              fontSize: 13.5,
-              fontWeight: p.strong ? 600 : undefined,
-              color: p.strong ? "#D8D8DE" : "#A9A9B2",
-            }}
-          >
-            {p.t}
-            <span className="footer-hl" aria-hidden />
-          </Link>
+  return (
+    <>
+      <div
+        className="footer-contacts"
+        role="region"
+        aria-label={contacts.map((group) => group.label).join(" / ")}
+        tabIndex={0}
+      >
+        {contacts.map((group) => (
+          <section key={group.label} className="footer-contacts__group">
+            <h3 className="footer-col__label" style={{ fontFamily: MONO }}>{group.label}</h3>
+            <dl className="footer-contacts__items">
+              {group.rows.map((row) => (
+                <div key={row.k} className="footer-contacts__item">
+                  <dt className="footer-col__key">{row.k}</dt>
+                  <dd><RowValue row={row} /></dd>
+                </div>
+              ))}
+            </dl>
+          </section>
         ))}
       </div>
-    </div>
+
+      <div ref={hostRef} className="footer-meta" style={{ opacity: 0 }}>
+        {linkGroups.map((group) => (
+          <div key={group.label} className="footer-col">
+            <div className="footer-col__label" style={{ fontFamily: MONO }}>
+              {group.label}
+            </div>
+            {group.rows.map((row) => (
+              <RowValue key={row.k} row={row} />
+            ))}
+          </div>
+        ))}
+
+        <div data-tour="policy" className="footer-col">
+          <div className="footer-col__label" style={{ fontFamily: MONO }}>
+            {policyLabel}
+          </div>
+          {policies.map((p) => (
+            <Link
+              key={p.href}
+              href={p.href}
+              className="footer-link"
+              style={{
+                width: "fit-content",
+                fontSize: 13.5,
+                fontWeight: p.strong ? 600 : undefined,
+                color: p.strong ? "#D8D8DE" : "#A9A9B2",
+              }}
+            >
+              {p.t}
+              <span className="footer-hl" aria-hidden />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </>
   );
 }
