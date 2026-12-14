@@ -9,6 +9,15 @@ import { getPolicies } from "@/lib/policies";
 import LogoMark from "@/components/LogoMark";
 import PolicyIndex from "@/components/PolicyIndex";
 
+// Cloudflare temporarily replaces an email with a link, then restores it
+// as a separate text node. Isolate that node so surrounding text can hydrate.
+function policyText(text: string) {
+  if (!text.includes("@")) return text;
+  return text.split(/([\w.+-]+@[\w.-]+\.[a-z]{2,})/i).map((part, index) =>
+    index % 2 === 1 ? <span key={index}>{part}</span> : part
+  );
+}
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -77,13 +86,13 @@ export default async function PoliciesPage({
                 {s.blocks.map((b, i) =>
                   b.kind === "p" ? (
                     <p key={i} className="m-0">
-                      {b.text}
+                      {policyText(b.text)}
                     </p>
                   ) : b.kind === "h" ? (
                     <div key={i}>
                       <strong className="font-semibold text-[#D8D8DE]">{b.heading}</strong>
                       <br />
-                      {b.text}
+                      {policyText(b.text)}
                       {b.email && (
                         <a
                           href={`mailto:${b.email}`}
