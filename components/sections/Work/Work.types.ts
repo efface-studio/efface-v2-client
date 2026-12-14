@@ -92,6 +92,8 @@ export interface WorkLinks {
   github?: string;
   /** A second repo when client and server are split. */
   githubServer?: string;
+  /** Keep member links available without asking crawlers to visit them. */
+  privateRepos?: boolean;
   web?: string;
 }
 

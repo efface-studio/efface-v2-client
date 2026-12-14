@@ -22,6 +22,7 @@ export const WORK_LINKS: Record<string, WorkLinks> = {
   luckgluck: {
     github: "https://github.com/efface-studio/Luckgluck-Client",
     githubServer: "https://github.com/efface-studio/Luckgluck-Server",
+    privateRepos: true,
     web: "https://luckgluck.efface.dev",
   },
   "efface-v1": {
@@ -183,7 +184,7 @@ export const WORK_FEATURED: WorkFeature[] = [
     links: {
       appStore:
         "https://apps.apple.com/kr/app/hinest-%ED%9A%8C%EC%82%AC%EC%9D%98-%EB%AA%A8%EB%93%A0-%EC%9D%BC%EC%9D%B4-%EC%82%AC%EB%8A%94-%EA%B3%B3/id6775715605",
-      github: "https://github.com/efface-studio/HiNest-Client",
+      github: "https://github.com/efface-studio/HiNest",
       web: "https://nest.hi-vits.com/",
     },
   },
@@ -224,6 +225,7 @@ export const WORK_FEATURED: WorkFeature[] = [
     shots: [],
     links: {
       github: "https://github.com/efface-studio/2Pick",
+      privateRepos: true,
     },
     page: { src: "/work/2pick/home.webp", width: 1280, height: 2899 },
   },

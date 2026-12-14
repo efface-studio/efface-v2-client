@@ -25,7 +25,11 @@ export default function WorkFeaturedLinks({ links, webIcon }: WorkFeaturedLinksP
           <a
             href={href}
             target="_blank"
-            rel="noopener noreferrer"
+            rel={
+              links?.privateRepos && (key === "github" || key === "githubServer")
+                ? "noopener noreferrer nofollow"
+                : "noopener noreferrer"
+            }
             className="inline-flex items-center gap-2 rounded-full border border-line py-1.5 pl-3 pr-3.5 text-sm text-fg-dim transition-colors hover:border-line-strong hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {key === "web" ? (
