@@ -671,7 +671,7 @@
     }
   },
   "Footer": {
-    "tagline": "~Erase~ the complexity. Keep the effect.",
+    "tagline": "<strike>Erase</strike> the <accent>complexity.</accent> Keep the effect.",
     "business": {
       "brand": "efface",
       "nameLabel": "Business name",
